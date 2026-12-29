@@ -23,7 +23,7 @@ export default function DashboardPage() {
       >
         <div className="deployment-title-band-inner">
           <div className="deployment-title-group">
-            <span className="deployment-title-icon" />
+            {/* <span className="deployment-title-icon" /> */}
             <div>
               <span className="deployment-title-main">Dashboard Overview</span>
               <p className="deployment-title-sub">
