@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import {
+  Download,
+  Eye,
+  FileDown,
+  LayoutDashboard,
+  Pencil,
+  RefreshCw,
+} from "lucide-react";
 import api, { downloadProtectedFile } from "../../api/client";
 import Pagination from "../../components/common/Pagination";
 import { DEFAULT_TABLE_PER_PAGE } from "../../constants/pagination";
@@ -62,9 +70,15 @@ export default function InventoryCatalog() {
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_TABLE_PER_PAGE);
-  const [searchInput, setSearchInput] = useState(searchParams.get("search") || "");
-  const [businessOwnerInput, setBusinessOwnerInput] = useState(searchParams.get("business_owner") || "");
-  const [itOwnerInput, setItOwnerInput] = useState(searchParams.get("it_owner") || "");
+  const [searchInput, setSearchInput] = useState(
+    searchParams.get("search") || "",
+  );
+  const [businessOwnerInput, setBusinessOwnerInput] = useState(
+    searchParams.get("business_owner") || "",
+  );
+  const [itOwnerInput, setItOwnerInput] = useState(
+    searchParams.get("it_owner") || "",
+  );
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(
     advancedFilterKeys.some((key) => searchParams.get(key)),
   );
@@ -91,19 +105,22 @@ export default function InventoryCatalog() {
   const sortBy = searchParams.get("sort_by") || "name";
   const sortOrder = searchParams.get("sort_order") || "asc";
 
-  const updateQuery = useCallback((changes) => {
-    const next = new URLSearchParams(searchParams);
-    Object.entries(changes).forEach(([key, value]) => {
-      if (value === "" || value === null || value === undefined) {
-        next.delete(key);
-      } else {
-        next.set(key, String(value));
-      }
-    });
-    next.delete("sector");
-    setSearchParams(next, { replace: true });
-    setPage(1);
-  }, [searchParams, setSearchParams]);
+  const updateQuery = useCallback(
+    (changes) => {
+      const next = new URLSearchParams(searchParams);
+      Object.entries(changes).forEach(([key, value]) => {
+        if (value === "" || value === null || value === undefined) {
+          next.delete(key);
+        } else {
+          next.set(key, String(value));
+        }
+      });
+      next.delete("sector");
+      setSearchParams(next, { replace: true });
+      setPage(1);
+    },
+    [searchParams, setSearchParams],
+  );
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
@@ -129,10 +146,7 @@ export default function InventoryCatalog() {
     const timeout = window.setTimeout(() => {
       const nextBusinessOwner = businessOwnerInput.trim();
       const nextItOwner = itOwnerInput.trim();
-      if (
-        nextBusinessOwner !== businessOwner
-        || nextItOwner !== itOwner
-      ) {
+      if (nextBusinessOwner !== businessOwner || nextItOwner !== itOwner) {
         updateQuery({
           business_owner: nextBusinessOwner,
           it_owner: nextItOwner,
@@ -140,18 +154,13 @@ export default function InventoryCatalog() {
       }
     }, 400);
     return () => window.clearTimeout(timeout);
-  }, [
-    businessOwner,
-    businessOwnerInput,
-    itOwner,
-    itOwnerInput,
-    updateQuery,
-  ]);
+  }, [businessOwner, businessOwnerInput, itOwner, itOwnerInput, updateQuery]);
 
   useEffect(() => {
     let active = true;
     setFilterOptionsError("");
-    api.get("/inventory/applications/filter-options")
+    api
+      .get("/inventory/applications/filter-options")
       .then(({ data: options }) => {
         if (active) setFilterOptions({ ...emptyFilterOptions, ...options });
       })
@@ -217,7 +226,9 @@ export default function InventoryCatalog() {
     vaptStatus,
   ]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    load();
+  }, [load]);
 
   const activeFilters = [
     ["status", status],
@@ -327,23 +338,52 @@ export default function InventoryCatalog() {
   return (
     <div className="inv">
       <header className="inv-header">
-        <div><h1>Application Inventory</h1></div>
+        <div>
+          <h1>Application Inventory</h1>
+        </div>
         <div className="inv-catalog-header-actions">
-          <Link className="inv-action-link" to="/inventory/dashboard">View dashboard</Link>
+          <Link className="inv-action-link" to="/inventory/dashboard">
+            <LayoutDashboard size={16} aria-hidden="true" />
+            View dashboard
+          </Link>
           <button type="button" onClick={exportInventory} disabled={exporting}>
+            <Download size={16} aria-hidden="true" />
             {exporting ? "Exporting..." : "Export CSV"}
           </button>
           {canCreate && (
-            <button type="button" onClick={downloadImportTemplate} disabled={downloadingTemplate}>
-              {downloadingTemplate ? "Preparing template..." : "Download Excel template"}
+            <button
+              type="button"
+              onClick={downloadImportTemplate}
+              disabled={downloadingTemplate}
+            >
+              <Download size={16} aria-hidden="true" />
+              {downloadingTemplate
+                ? "Preparing template..."
+                : "Download Excel template"}
             </button>
           )}
-          {canCreate && <button className="inv-primary" type="button" onClick={() => navigate("/inventory/new")}>+ New application</button>}
+          {canCreate && (
+            <button
+              className="inv-primary"
+              type="button"
+              onClick={() => navigate("/inventory/new")}
+            >
+              + New application
+            </button>
+          )}
         </div>
       </header>
 
-      {error && <div className="inv-error" role="alert">{error}</div>}
-      {filterOptionsError && <div className="inv-error" role="alert">Filters unavailable: {filterOptionsError}</div>}
+      {error && (
+        <div className="inv-error" role="alert">
+          {error}
+        </div>
+      )}
+      {filterOptionsError && (
+        <div className="inv-error" role="alert">
+          Filters unavailable: {filterOptionsError}
+        </div>
+      )}
 
       <section className="inv-panel">
         <div className="inv-section-head inv-catalog-title">
@@ -352,8 +392,17 @@ export default function InventoryCatalog() {
             <p>{data.total} applications available to you</p>
           </div>
           <div className="inv-catalog-results">
-            <span>{activeFilters.length} {activeFilters.length === 1 ? "filter" : "filters"} active</span>
-            <button type="button" onClick={resetFilters} disabled={!activeFilters.length && !search}>Reset all</button>
+            <span>
+              {activeFilters.length}{" "}
+              {activeFilters.length === 1 ? "filter" : "filters"} active
+            </span>
+            <button
+              type="button"
+              onClick={resetFilters}
+              disabled={!activeFilters.length && !search}
+            >
+              Reset all
+            </button>
           </div>
         </div>
 
@@ -421,7 +470,12 @@ export default function InventoryCatalog() {
           <div className="inv-sort-controls">
             <label>
               <span>Sort by</span>
-              <select value={sortBy} onChange={(event) => updateQuery({ sort_by: event.target.value })}>
+              <select
+                value={sortBy}
+                onChange={(event) =>
+                  updateQuery({ sort_by: event.target.value })
+                }
+              >
                 <option value="name">Application</option>
                 <option value="sector">Sector</option>
                 <option value="business_owner">Business owner</option>
@@ -433,7 +487,12 @@ export default function InventoryCatalog() {
             </label>
             <label>
               <span>Order</span>
-              <select value={sortOrder} onChange={(event) => updateQuery({ sort_order: event.target.value })}>
+              <select
+                value={sortOrder}
+                onChange={(event) =>
+                  updateQuery({ sort_order: event.target.value })
+                }
+              >
                 <option value="asc">Ascending</option>
                 <option value="desc">Descending</option>
               </select>
@@ -489,17 +548,27 @@ export default function InventoryCatalog() {
         )}
 
         {activeFilters.length > 0 && (
-          <div className="inv-catalog-active-filters" aria-label="Active filters">
+          <div
+            className="inv-catalog-active-filters"
+            aria-label="Active filters"
+          >
             {activeFilters.map(([key, value]) => (
-              <button key={key} type="button" onClick={() => updateQuery({ [key]: "" })}>
-                {key.replaceAll("_id", "").replaceAll("_", " ")}: {activeFilterDisplayValue(key, value)}
+              <button
+                key={key}
+                type="button"
+                onClick={() => updateQuery({ [key]: "" })}
+              >
+                {key.replaceAll("_id", "").replaceAll("_", " ")}:{" "}
+                {activeFilterDisplayValue(key, value)}
                 <span aria-hidden="true">×</span>
               </button>
             ))}
           </div>
         )}
 
-        {loading ? <p>Loading applications...</p> : (
+        {loading ? (
+          <p>Loading applications...</p>
+        ) : (
           <div className="inv-table-wrap">
             <table className="inv-table">
               <thead>
@@ -515,35 +584,82 @@ export default function InventoryCatalog() {
                   <th>Actions</th>
                 </tr>
               </thead>
-              <tbody>{data.items.map((item, index) => (
-                <tr key={item.id}>
-                  <td>{(page - 1) * pageSize + index + 1}</td>
-                  <td><Link to={`/inventory/${item.id}`}>{item.name}</Link></td>
-                  <td>{item.sector_name || "Not set"}</td>
-                  <td>{item.business_owner || "Not set"}</td>
-                  <td>{item.it_owner || "Not set"}</td>
-                  <td><span className={`inv-badge status-${item.status}`}>{item.status}</span></td>
-                  <td>{item.created_by_display || "Not available"}<small>{formatDate(item.created_at)}</small></td>
-                  <td>{item.updated_by_display || "Not available"}<small>{formatDate(item.updated_at)}</small></td>
-                  <td>
-                    <div className="inv-actions">
-                      <Link className="inv-action-link" aria-label={`View ${item.name}`} to={`/inventory/${item.id}`}>View</Link>
-                      {canCreate && <Link className="inv-action-link" aria-label={`Edit ${item.name}`} to={`/inventory/${item.id}?edit=1`}>Edit</Link>}
-                      <button
-                        className="inv-action-link"
-                        type="button"
-                        disabled={reportingApplicationId === item.id}
-                        onClick={() => downloadApplicationReport(item)}
-                        aria-label={`Download inventory report for ${item.name}`}
-                      >
-                        {reportingApplicationId === item.id ? "Generating..." : "PDF"}
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}</tbody>
+              <tbody>
+                {data.items.map((item, index) => (
+                  <tr key={item.id}>
+                    <td>{(page - 1) * pageSize + index + 1}</td>
+                    <td>
+                      <Link to={`/inventory/${item.id}`}>{item.name}</Link>
+                    </td>
+                    <td>{item.sector_name || "Not set"}</td>
+                    <td>{item.business_owner || "Not set"}</td>
+                    <td>{item.it_owner || "Not set"}</td>
+                    <td>
+                      <span className={`inv-badge status-${item.status}`}>
+                        {item.status}
+                      </span>
+                    </td>
+                    <td>
+                      {item.created_by_display || "Not available"}
+                      <small>{formatDate(item.created_at)}</small>
+                    </td>
+                    <td>
+                      {item.updated_by_display || "Not available"}
+                      <small>{formatDate(item.updated_at)}</small>
+                    </td>
+                    <td>
+                      <div className="inv-actions">
+                        <Link
+                          className="inv-action-link"
+                          data-tip="View"
+                          aria-label={`View ${item.name}`}
+                          to={`/inventory/${item.id}`}
+                        >
+                          <Eye size={17} aria-hidden="true" />
+                        </Link>
+                        {canCreate && (
+                          <Link
+                            className="inv-action-link"
+                            data-tip="Edit"
+                            aria-label={`Edit ${item.name}`}
+                            to={`/inventory/${item.id}?edit=1`}
+                          >
+                            <Pencil size={17} aria-hidden="true" />
+                          </Link>
+                        )}
+                        <button
+                          className="inv-action-link"
+                          type="button"
+                          data-tip={
+                            reportingApplicationId === item.id
+                              ? "Generating..."
+                              : "PDF"
+                          }
+                          disabled={reportingApplicationId === item.id}
+                          onClick={() => downloadApplicationReport(item)}
+                          aria-label={`Download inventory report for ${item.name}`}
+                        >
+                          {reportingApplicationId === item.id ? (
+                            <RefreshCw
+                              size={17}
+                              className="is-spinning"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <FileDown size={17} aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
             </table>
-            {!data.items.length && <p className="inv-empty">No applications found. Adjust or reset the filters.</p>}
+            {!data.items.length && (
+              <p className="inv-empty">
+                No applications found. Adjust or reset the filters.
+              </p>
+            )}
           </div>
         )}
 
