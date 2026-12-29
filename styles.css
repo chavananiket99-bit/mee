@@ -4041,7 +4041,7 @@ tbody tr:hover {
 
    Style only. Files it uses, both in the project's public folder:
      public/fonts/Georama.woff
-     public/mahindra_logo_red.png
+     public/rise-red.png
    To go back to the old look, delete from this comment to the end of the file.
 
    Selectors start with .portal-shell so they also win over dashboard-v2.css,
@@ -4088,11 +4088,22 @@ body {
   font-family: "Georama", "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
+/* The panel width is a real length, so the browser can animate it and
+   everything that depends on it moves together. */
+@property --side {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 236px;
+}
+
 /* ── Shell: soft backdrop, floating left panel and top bar ──── */
 
 .portal-shell {
   --side: 236px;
   --gap: 12px;
+  --smooth: 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  --drop: 240ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: --side var(--smooth);
   color: var(--ink);
   background:
     radial-gradient(42vw 46vh at 2% 4%, #c3cfea 0, transparent 100%),
@@ -4121,7 +4132,7 @@ body {
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-edge);
-  border-radius: 18px;
+  border-radius: 10px;
   box-shadow: var(--lift);
 }
 
@@ -4129,7 +4140,7 @@ body {
   top: var(--gap);
   height: 64px;
   margin: 0 16px 0 calc(var(--side) + var(--gap) + 16px);
-  padding: 0 10px 0 56px;
+  padding: 0 10px 0 20px;
   background: transparent;
   color: var(--ink);
 }
@@ -4147,7 +4158,7 @@ body {
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-edge);
-  border-radius: 18px;
+  border-radius: 10px;
   box-shadow: var(--lift);
 }
 
@@ -4159,7 +4170,9 @@ body {
   width: var(--side);
   min-width: 0;
   height: 64px;
-  padding: 0 20px;
+  /* room on the right for the collapse button */
+  padding: 0 44px 0 14px;
+  transition: padding var(--smooth);
 }
 
 .portal-shell .portal-logo-img {
@@ -4168,13 +4181,13 @@ body {
 }
 
 .portal-shell.sidebar-collapsed .portal-topbar-left {
-  padding: 0 7px;
+  padding: 0 7px 36px;
 }
 
 .portal-shell .portal-topbar-center {
   text-align: left;
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 500;
   font-stretch: 112%;
   line-height: 1.3;
   padding: 0 12px 0 0;
@@ -4184,6 +4197,50 @@ body {
   width: auto;
   align-items: center;
   gap: 6px;
+}
+
+/* Notification bell and its panel */
+.portal-shell .workflow-bell {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--t);
+}
+
+.portal-shell .workflow-bell:hover,
+.portal-shell .workflow-bell[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.portal-shell .workflow-notification-panel {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #fff;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px -12px rgba(24, 34, 49, 0.28);
+}
+
+.portal-shell .workflow-notification-panel,
+.portal-shell .user-dropdown {
+  animation: glassDrop 200ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes glassDrop {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+.portal-shell .workflow-notification-header h3 {
+  font-size: 14px;
+  font-weight: 650;
 }
 
 /* Bell: was white on red, now dark on glass */
@@ -4320,7 +4377,7 @@ body {
   min-height: 42px;
   margin: 0 7px;
   gap: 11px;
-  padding: 0 12px 0 13px;
+  padding: 0 12px 0 14px;
   border: 0;
   border-radius: 10px;
   color: var(--ink);
@@ -4328,6 +4385,9 @@ body {
   font-weight: 550;
   letter-spacing: 0;
   white-space: nowrap;
+  transition:
+    background var(--t),
+    color var(--t);
 }
 
 .portal-shell .portal-menu-link .portal-menu-icon {
@@ -4346,22 +4406,26 @@ body {
   font-weight: 650;
 }
 
-/* Collapse button: shown in the top bar, as in the design */
-.portal-shell .portal-sidebar-toggle {
+/* Collapse / expand button: beside the logo. When collapsed it sits under it. */
+.portal-shell .portal-sidebar-toggle,
+.portal-shell.sidebar-collapsed .portal-sidebar-toggle {
   position: fixed;
-  top: calc(var(--gap) + 12px);
-  left: calc(var(--side) + var(--gap) + 26px);
-  width: 40px;
-  height: 40px;
+  top: calc(var(--gap) + 16px);
+  left: calc(var(--gap) + var(--side) - 39px);
+  width: 32px;
+  height: 32px;
   min-height: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: 9px;
   color: var(--muted);
+  transition:
+    translate var(--smooth),
+    background var(--t),
+    color var(--t);
 }
 
 .portal-shell.sidebar-collapsed .portal-sidebar-toggle {
-  min-height: 0;
-  border: 0;
+  translate: -8px 12px;
 }
 .portal-shell .portal-sidebar-toggle svg {
   width: 20px;
@@ -4376,6 +4440,7 @@ body {
 .portal-shell .portal-menu-group {
   margin: 0 7px;
   border-radius: 12px;
+  transition: background var(--drop);
 }
 .portal-shell .portal-menu-group > .portal-menu-link {
   margin: 0;
@@ -4406,6 +4471,9 @@ body {
 }
 
 .portal-shell .portal-menu-group-chevron {
+  transition:
+    transform var(--drop),
+    opacity var(--drop);
   width: 15px;
   height: 15px;
   flex: none;
@@ -4419,24 +4487,65 @@ body {
   transform: rotate(-90deg);
 }
 
+/* Dropdowns open and close smoothly. Each link grows from 0 to its own height,
+   so the movement is exact however many links a menu has. */
 .portal-shell .portal-submenu {
+  display: block;
+  padding: 0 7px 0 33px;
   background: transparent;
   border: 0;
-  padding: 2px 7px 7px 33px;
+  visibility: hidden;
+  transition:
+    padding var(--drop),
+    visibility var(--drop);
 }
 
 .portal-shell .portal-submenu-link {
   display: flex;
   align-items: center;
-  min-height: 36px;
-  margin: 1px 0;
-  padding: 4px 8px 4px 11px;
+  height: 0;
+  margin: 0;
+  padding: 0 8px 0 11px;
+  overflow: hidden;
   border: 0;
   border-radius: 10px;
   color: var(--ink);
   font-size: 12.5px;
   font-weight: 500;
   line-height: 1.25;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    height var(--drop),
+    margin var(--drop),
+    opacity var(--drop),
+    background var(--t),
+    color var(--t);
+}
+
+.portal-shell .portal-menu-group:hover .portal-submenu,
+.portal-shell .portal-menu-group.expanded .portal-submenu,
+.portal-shell .portal-menu-group.active .portal-submenu {
+  padding: 2px 7px 7px 33px;
+  visibility: visible;
+}
+
+.portal-shell .portal-menu-group:hover .portal-submenu-link,
+.portal-shell .portal-menu-group.expanded .portal-submenu-link,
+.portal-shell .portal-menu-group.active .portal-submenu-link {
+  height: 36px;
+  margin: 1px 0;
+  opacity: 1;
+}
+
+/* A short pause, so menus don't jump open while the mouse passes over */
+.portal-shell
+  .portal-menu-group:hover:not(.expanded):not(.active)
+  .portal-submenu,
+.portal-shell
+  .portal-menu-group:hover:not(.expanded):not(.active)
+  .portal-submenu-link {
+  transition-delay: 90ms;
 }
 
 .portal-shell .portal-submenu-link:hover {
@@ -4451,13 +4560,45 @@ body {
   font-weight: 650;
 }
 
-/* Collapsed to icons: submenu opens beside its icon */
+@keyframes glassFade {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (min-width: 981px) {
+  /* Labels fade while the panel narrows; icons stay exactly where they are */
+  .portal-shell .portal-menu-link {
+    overflow: hidden;
+  }
+
+  .portal-shell .portal-menu-link > span,
+  .portal-shell.sidebar-collapsed .portal-menu-link > span {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    transition: opacity var(--smooth);
+  }
+
+  .portal-shell.sidebar-collapsed .portal-menu-link,
+  .portal-shell.sidebar-collapsed .portal-menu-head .portal-menu-link {
+    justify-content: flex-start;
+    padding: 0 12px 0 14px;
+  }
+
+  .portal-shell.sidebar-collapsed .portal-menu-group-chevron {
+    display: block;
+  }
+
+  .portal-shell.sidebar-collapsed .portal-menu-link > span,
+  .portal-shell.sidebar-collapsed
+    .portal-menu-link
+    > .portal-menu-group-chevron {
+    opacity: 0;
+  }
+
   .portal-shell.sidebar-collapsed .portal-sidebar {
     overflow: visible;
-  }
-  .portal-shell.sidebar-collapsed .portal-menu-link {
-    padding: 0;
   }
 
   .portal-shell.sidebar-collapsed
@@ -4480,38 +4621,79 @@ body {
     color: #fff;
   }
 
-  .portal-shell.sidebar-collapsed
-    .portal-menu-group:not(:hover):not(:focus-within)
-    .portal-submenu {
-    display: none;
-  }
-  .portal-shell.sidebar-collapsed
-    .portal-menu-group:focus-within
-    .portal-submenu {
-    display: block;
+  /* Collapsed: open menus fold away with the panel... */
+  .portal-shell.sidebar-collapsed .portal-menu-group .portal-submenu {
+    position: static;
+    min-width: 0;
+    padding: 0 0 0 33px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    visibility: hidden;
   }
 
-  .portal-shell.sidebar-collapsed .portal-submenu {
+  .portal-shell.sidebar-collapsed .portal-menu-group .portal-submenu-link {
+    height: 0;
+    margin: 0;
+    opacity: 0;
+  }
+
+  /* ...and on hover the submenu fades in beside its icon */
+  .portal-shell.sidebar-collapsed .portal-menu-group:hover .portal-submenu {
+    position: absolute;
+    top: 0;
     left: calc(100% + 12px);
-    padding: 7px;
+    min-width: 220px;
+    padding: 0;
     background: #fff;
-    border: 1px solid #fff;
+    border: 7px solid #fff;
     border-radius: 14px;
     box-shadow: 0 16px 40px -12px rgba(24, 34, 49, 0.28);
+    visibility: visible;
+    transition: none;
+    animation: glassFlyout 200ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .portal-shell.sidebar-collapsed
+    .portal-menu-group:hover
+    .portal-submenu-link {
+    min-height: 36px;
+    opacity: 1;
+    transition:
+      background var(--t),
+      color var(--t);
+  }
+
+  @keyframes glassFlyout {
+    from {
+      opacity: 0;
+      translate: -8px 0;
+    }
   }
 
   /* bridges the gap so the submenu stays open while the mouse crosses it */
-  .portal-shell.sidebar-collapsed .portal-submenu::before {
+  .portal-shell.sidebar-collapsed
+    .portal-menu-group:hover
+    .portal-submenu::before {
     content: "";
     position: absolute;
-    top: 0;
-    bottom: 0;
+    top: -7px;
+    bottom: -7px;
     right: 100%;
-    width: 14px;
+    width: 22px;
   }
 
   .portal-shell.sidebar-collapsed .portal-submenu-link:not(.active):hover {
     background: #f2f6fd;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-shell,
+  .portal-shell .portal-topbar *,
+  .portal-shell .portal-sidebar * {
+    transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -4585,7 +4767,7 @@ body {
 .portal-shell .page-title {
   color: var(--ink);
   font-size: 26.5px;
-  font-weight: 700;
+  font-weight: 500;
   font-stretch: 115%;
   letter-spacing: -0.01em;
   line-height: 1.15;
@@ -4808,7 +4990,7 @@ body {
   padding: 13px 12px 11px;
   color: var(--ink);
   font-size: 15.5px;
-  font-weight: 650;
+  font-weight: 500;
   font-stretch: 108%;
   letter-spacing: 0;
   line-height: 1.25;
@@ -4880,7 +5062,7 @@ body {
 .portal-shell .portal-overview-item strong {
   color: var(--ink);
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 400;
   font-stretch: 112%;
 }
 
@@ -4911,7 +5093,7 @@ body {
 .portal-shell .portal-main .dv2-date-filter-label {
   color: var(--ink);
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -5026,7 +5208,7 @@ body {
 .portal-shell .portal-main .dv2-sh-text {
   color: var(--ink);
   font-size: 15.5px;
-  font-weight: 650;
+  font-weight: 500;
   font-stretch: 108%;
   letter-spacing: 0;
   line-height: 1.25;
@@ -5153,7 +5335,7 @@ body {
   margin: 8px 0 4px;
   color: var(--ink);
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 400;
   font-stretch: 112%;
   line-height: 1;
 }
@@ -5202,7 +5384,7 @@ body {
 
 .portal-shell .portal-main .dv2-stat-item-value {
   font-size: 23px;
-  font-weight: 700;
+  font-weight: 500;
   font-stretch: 112%;
   line-height: 1;
 }
@@ -5493,7 +5675,7 @@ body {
 }
 .portal-shell .portal-main .dv2-tech-project-list {
   margin: 8px 0 0;
-  padding: 10px 14px 10px 30px;
+  padding: 10px 14px;
   border-radius: 10px;
   background: #f5f7fb;
   font-size: 12.5px;
@@ -5554,6 +5736,7 @@ body {
 
 /* Upcoming tools */
 .portal-shell .portal-main .dv2-coming-soon {
+  gap: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -5764,6 +5947,7 @@ body {
   }
   .portal-shell .portal-menu-head {
     display: flex;
+    align-items: center;
   }
   .portal-shell .portal-menu-link {
     min-width: 0;
@@ -5773,7 +5957,9 @@ body {
   .portal-shell.sidebar-collapsed .portal-menu-link {
     padding: 0 13px;
   }
-  .portal-shell .portal-sidebar-toggle {
+  .portal-shell .portal-sidebar-toggle,
+  .portal-shell.sidebar-collapsed .portal-sidebar-toggle {
+    translate: none;
     position: static;
     order: -1;
     flex: none;
@@ -5784,10 +5970,16 @@ body {
     margin: 0;
   }
 
+  .portal-shell .portal-menu-group .portal-submenu {
+    display: none;
+  }
+
   .portal-shell .portal-menu-group:hover .portal-submenu,
   .portal-shell .portal-menu-group.expanded .portal-submenu,
   .portal-shell .portal-menu-group.active .portal-submenu {
     display: flex;
+    padding: 0 6px 0 0;
+    animation: glassFade 200ms ease;
   }
 
   .portal-shell .portal-submenu,
@@ -5803,7 +5995,7 @@ body {
 
   .portal-shell .portal-submenu-link {
     white-space: nowrap;
-    padding: 4px 12px;
+    padding: 0 12px;
   }
   .portal-shell .portal-content {
     padding: 0 10px 10px;
