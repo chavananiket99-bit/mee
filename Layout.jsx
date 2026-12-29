@@ -120,7 +120,7 @@ export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const logoSrc = `${import.meta.env.BASE_URL}mahindra_logo.png`;
+  const logoSrc = `${import.meta.env.BASE_URL}rise-red.png`;
   const role = resolveRole(user);
   const topLevelItems = [
     { to: "/deployments", label: "Deployment Management", Icon: Gauge },
