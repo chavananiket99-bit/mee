@@ -5072,49 +5072,57 @@ body {
 
 /* ── Main dashboard: date filter ────────────────────────────── */
 
+/* One compact band: the selected range sits beside the title, so no extra
+   line is needed below. Brighter than the other panels so it is easy to find. */
 .portal-shell .portal-main .dv2-date-filter {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "title range presets dates"
+    "note  note  presets dates";
   align-items: center;
-  gap: 12px 18px;
+  gap: 3px 14px;
   margin: 0 0 16px;
-  padding: 13px 20px;
-  background: var(--glass);
-  border: 1px solid var(--glass-edge);
+  padding: 11px 14px 11px 20px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #fff;
   border-radius: 20px;
   box-shadow: var(--lift);
 }
 
 .portal-shell .portal-main .dv2-date-filter > div:first-child {
-  margin-right: auto !important;
-  min-width: 0;
+  display: contents !important;
 }
 
 .portal-shell .portal-main .dv2-date-filter-label {
+  grid-area: title;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
 }
 
 .portal-shell .portal-main .dv2-date-filter-label + span {
+  grid-area: note;
   color: var(--muted) !important;
   font-size: 12px !important;
   white-space: normal !important;
 }
 
 .portal-shell .portal-main .dv2-date-presets {
+  grid-area: presets;
   display: flex;
+  flex-wrap: nowrap;
   gap: 0;
   padding: 3px;
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid var(--glass-edge);
+  background: #edf1f8;
+  border: 1px solid var(--line);
   border-radius: 11px;
 }
 
 .portal-shell .portal-main .dv2-date-preset-btn {
-  min-height: 36px;
+  min-height: 34px;
   padding: 0 13px;
   border: 0;
   border-radius: 8px;
@@ -5139,6 +5147,7 @@ body {
 }
 
 .portal-shell .portal-main .dv2-date-inputs {
+  grid-area: dates;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -5149,7 +5158,7 @@ body {
   padding: 0 10px;
   border: 1px solid var(--line-hover);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.85);
+  background: #fff;
   color: var(--ink);
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
@@ -5160,11 +5169,38 @@ body {
 }
 
 .portal-shell .portal-main .dv2-date-active-label {
-  color: var(--brand-dark) !important;
+  grid-area: range;
+  justify-self: start;
+  margin-left: 0 !important;
+  padding: 3px 11px;
+  border-radius: 14px;
+  background: var(--brand-light);
+  color: #a30f27 !important;
   font-size: 12.5px !important;
-  font-weight: 650 !important;
+  font-weight: 600 !important;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* Not enough width for one band: buttons and dates share a second row */
+@media (max-width: 1260px) {
+  .portal-shell .portal-main .dv2-date-filter {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title   range   range"
+      "note    note    note"
+      "presets presets dates";
+  }
+
+  .portal-shell .portal-main .dv2-date-presets,
+  .portal-shell .portal-main .dv2-date-inputs {
+    margin-top: 8px;
+  }
+
+  .portal-shell .portal-main .dv2-date-presets {
+    justify-self: start;
+  }
 }
 
 /* ── Main dashboard: sections ───────────────────────────────────
@@ -6041,6 +6077,13 @@ body {
   }
   .portal-shell .portal-main .dv2-date-filter {
     padding: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "range"
+      "note"
+      "presets"
+      "dates";
   }
   .portal-shell .portal-main .dv2-date-presets,
   .portal-shell .portal-main .dv2-date-inputs {
@@ -6176,7 +6219,7 @@ body {
   + *
   > select {
   grid-column: 1 / -1;
-  justify-self: start;
+  justify-self: end;
   order: 1;
 }
 
@@ -6415,5 +6458,2054 @@ body {
     > :not(:has(select)):not(select) {
     grid-column: 1 / -1;
     justify-self: start;
+  }
+}
+
+/* ── User Management and Login History: search bar, record count and rows per page on top, icon tooltips ── */
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 8px !important;
+  border-radius: 20px;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* Search is a normal-sized field, the same height as Role and Status */
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  > .toolbar {
+  grid-template-columns: minmax(0, 360px) 190px 150px !important;
+  justify-content: start;
+  align-items: end;
+  gap: 12px !important;
+  padding: 10px 10px 16px !important;
+  border-bottom: 0 !important;
+}
+
+/* Login History: the two date fields are the same width */
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  > .toolbar:has(> div > input[type="date"]) {
+  grid-template-columns: minmax(0, 360px) 170px 170px !important;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  > .toolbar
+  :is(.input, .filter-select) {
+  width: 100%;
+  height: 40px;
+  padding-block: 0;
+  border-radius: 10px;
+  background-color: #fff;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  > .toolbar
+  .search-input {
+  border-color: #aab8d3;
+  box-shadow: 0 2px 8px rgba(61, 98, 176, 0.12);
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  > .toolbar
+  .search-input:focus {
+  border-color: var(--mark);
+  box-shadow: 0 0 0 3px rgba(61, 98, 176, 0.18);
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  > .toolbar
+  .search-input::placeholder {
+  color: var(--muted);
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  > .toolbar
+  svg {
+  color: var(--mark) !important;
+  pointer-events: none;
+}
+
+/* Count (left) and rows per page (right) in a white bar joined to the table top;
+   page buttons stay below the table. Same as the Application Catalog. */
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  > .table-wrap {
+  order: 3;
+  border-radius: 13px !important;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  > .table-wrap:not(:last-child) {
+  border-radius: 0 0 13px 13px !important;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + * {
+  display: contents !important;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  :is(:has(select), :has(.pagination-info)):has(button),
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  :has(select):has(.pagination-info) {
+  display: contents !important;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  > *,
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  :has(button)
+  > * {
+  order: 4;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  > :has(button):not(:has(select)):not(:has(.pagination-info)),
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  .pagination-controls:not(:has(select)):not(:has(.pagination-info)),
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  :has(select):has(button)
+  > :has(button) {
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin: 12px 6px 4px 0;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  .pagination-info,
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  :has(select):not(:has(button)):not(.pagination-info *) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-sizing: border-box;
+  min-height: 56px;
+  margin: 0 !important;
+  padding: 9px 16px 9px 18px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  .pagination-info {
+  grid-column: 1 / -1;
+  order: 1;
+  justify-content: space-between;
+  border-radius: 13px 13px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  :has(select):not(:has(button)):not(.pagination-info):not(.pagination-info *) {
+  grid-column: 1 / -1;
+  order: 2;
+  justify-content: flex-end;
+  border-radius: 13px 13px 0 0;
+}
+
+/* when they are separate elements, they share one row */
+.portal-shell
+  .users-page-shell
+  > .panel:has(
+    > .users-toolbar-grid,
+    > .toolbar > div > input[type="date"]
+  ):has(.pagination-info):has(> :last-child select):not(
+    :has(.pagination-info select)
+  )
+  > :last-child
+  .pagination-info {
+  grid-column: 1;
+  border-radius: 13px 0 0 0;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(
+    > .users-toolbar-grid,
+    > .toolbar > div > input[type="date"]
+  ):has(.pagination-info):has(> :last-child select):not(
+    :has(.pagination-info select)
+  )
+  > :last-child
+  :has(select):not(:has(button)) {
+  grid-column: 2;
+  border-radius: 0 13px 0 0;
+}
+
+/* parts nested inside the bar need no bar of their own */
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  :has(select):not(:has(button)):not(:has(.pagination-info))
+  :has(select) {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 9px;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  select {
+  width: auto;
+  min-width: 74px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line-hover);
+  border-radius: 9px;
+  background-color: #f5f7fb;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel
+  > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+  ~ .table-wrap
+  + *
+  select:hover {
+  border-color: var(--mark);
+  background-color: #fff;
+}
+
+/* Action icons with tooltips */
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  td
+  .btn-icon[data-tip] {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--muted);
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  td
+  .btn-icon[data-tip]:hover {
+  border-color: var(--brand);
+  background: var(--brand-light);
+  color: var(--brand);
+  box-shadow: none;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  table
+  :is(th, td, td code) {
+  font-size: 12.5px !important;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  td
+  .badge[data-tip] {
+  position: relative;
+  align-self: center;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  td
+  [data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 5;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.portal-shell
+  .users-page-shell
+  > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+  td
+  [data-tip]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .portal-shell
+    .users-page-shell
+    > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+    > .toolbar:is(.toolbar, :has(> div > input[type="date"])) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+
+  .portal-shell
+    .users-page-shell
+    > .panel:has(> .users-toolbar-grid, > .toolbar > div > input[type="date"])
+    > .toolbar
+    > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .portal-shell
+    .users-page-shell
+    > .panel
+    > .toolbar:is(.users-toolbar-grid, :has(> div > input[type="date"]))
+    ~ .table-wrap
+    + *
+    :is(.pagination-info, :has(select)) {
+    padding-inline: 10px;
+    font-size: 12.5px;
+    white-space: normal;
+  }
+}
+
+/* ── Tools Configuration ── */
+
+/* Title: plain heading on the backdrop, like the other pages */
+.portal-shell
+  .portal-page-shell:has(> .tools-config-layout)
+  > .portal-table-block {
+  margin-bottom: 20px !important;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.portal-shell
+  .portal-page-shell:has(> .tools-config-layout)
+  > .portal-table-block
+  > .portal-green-header {
+  height: auto;
+  min-height: 0;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+}
+
+.portal-shell
+  .portal-page-shell:has(> .tools-config-layout)
+  > .portal-table-block
+  > .portal-green-header
+  svg {
+  display: none;
+}
+
+.portal-shell
+  .portal-page-shell:has(> .tools-config-layout)
+  > .portal-table-block
+  .portal-green-title {
+  color: var(--ink);
+  font-size: 26.5px;
+  font-weight: 500;
+  font-stretch: 115%;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-transform: none;
+  transform: none;
+}
+
+.portal-shell
+  .portal-page-shell:has(> .tools-config-layout)
+  > .portal-table-block
+  > .portal-green-header
+  + div {
+  padding: 6px 8px 0 !important;
+  border: 0 !important;
+  line-height: 1.45;
+}
+
+/* Left: list of tools */
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child {
+  padding: 8px;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child
+  > .portal-overview-header {
+  height: auto !important;
+  padding: 6px 10px 10px;
+  border: 0;
+  background: none;
+  color: var(--muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child
+  > div:last-child {
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child
+  button {
+  padding: 9px 10px !important;
+  border: 0 !important;
+  border-radius: 10px;
+  font-family: inherit;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child
+  button:not(:is([style*="227, 24, 55"], [style*="#e31837" i])) {
+  color: var(--ink) !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child
+  button:not(:is([style*="227, 24, 55"], [style*="#e31837" i])):hover:not(
+    :disabled
+  ) {
+  background: #f2f6fd !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child
+  button:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 1px;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child
+  button:disabled {
+  cursor: not-allowed !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child
+  button
+  > span {
+  display: grid;
+  place-items: center;
+  width: 34px !important;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child
+  button:not(:is([style*="227, 24, 55"], [style*="#e31837" i]))
+  > span {
+  background: #e6eefc;
+  color: #234a96;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child
+  button
+  > div
+  > div:last-child {
+  font-size: 12px !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child
+  button:not(:is([style*="227, 24, 55"], [style*="#e31837" i]))
+  > div
+  > div:last-child {
+  color: var(--muted) !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:first-child
+  button:is([style*="227, 24, 55"], [style*="#e31837" i])
+  > div
+  > div:last-child {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* Right: heading on the glass, form on solid white */
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child {
+  padding: 8px;
+  overflow: visible;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  > div:first-child {
+  padding: 8px 10px 14px !important;
+  border: 0 !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  > div:first-child
+  > div {
+  align-items: center !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  > div:first-child
+  > div
+  > span {
+  display: grid;
+  place-items: center;
+  width: 42px !important;
+  height: 42px;
+  border-radius: 12px;
+  background: #e6eefc;
+  color: #234a96;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  > div:first-child
+  > div
+  > div
+  > div:first-child
+  > span:first-child {
+  color: var(--ink) !important;
+  font-size: 17px !important;
+  font-weight: 500 !important;
+  font-stretch: 108%;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  > div:first-child
+  > div
+  > div
+  > div:first-child
+  > span:last-child {
+  padding: 4px 11px !important;
+  background: #e6eefc !important;
+  color: #234a96 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  > div:first-child
+  > div
+  > div
+  > div:first-child
+  > span[style*="--warn"]:last-child {
+  background: #fcefcf !important;
+  color: #734a00 !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  > div:first-child
+  > div
+  > div
+  > div:last-child {
+  margin-top: 3px !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .btn[data-tip] {
+  position: relative;
+  height: 38px;
+  margin-top: 0 !important;
+  padding: 0 14px 0 12px;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .btn[data-tip]:hover {
+  border-color: var(--brand);
+  background: var(--brand-light);
+  color: var(--brand);
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .btn[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 5;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .btn[data-tip]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  > div:last-child {
+  padding: 20px !important;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+
+/* Field labels and section headings */
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  :is(
+    .tools-config-job-grid label,
+    .tools-config-job-grid > div:last-child > div:first-child,
+    .tools-config-threshold-grid ~ div > label
+  ) {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .tools-config-job-grid
+  :is(label, div:last-child > div:first-child) {
+  color: var(--ink) !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .tools-config-threshold-grid
+  ~ div
+  > label
+  > span:last-child {
+  color: var(--muted) !important;
+  font-size: 12px;
+  font-weight: 450 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  :is(.input, textarea) {
+  border-width: 1px !important;
+  border-radius: 10px;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  input[type="date"].input {
+  height: 40px;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  :is(.input, textarea):focus {
+  border-color: var(--mark) !important;
+}
+
+/* Project drop-down (react-select) */
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .react-select {
+  font-size: 13px;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .react-select
+  > div[class*="-control"] {
+  min-height: 40px;
+  border-color: var(--line-hover);
+  border-radius: 10px;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .react-select
+  > div[class*="-control"]:focus-within {
+  border-color: var(--mark);
+  box-shadow: 0 0 0 3px rgba(61, 98, 176, 0.18);
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .react-select
+  > div[class*="-menu"] {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* Latest scanned report */
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .tools-config-job-grid
+  > div:last-child {
+  min-height: 0 !important;
+  padding: 12px 14px !important;
+  border-color: var(--line) !important;
+  border-radius: 12px !important;
+  background: #f8fafd !important;
+}
+
+/* Information notes */
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .tools-config-job-grid
+  > div:last-child
+  > div[style*="219, 234, 254"],
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > div:nth-child(3):not(.tools-config-threshold-grid) {
+  padding: 9px 12px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: #eef3fc !important;
+  color: #234a96 !important;
+  font-size: 12.5px !important;
+}
+
+/* Thresholds: remark and date sit side by side below the values */
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  column-gap: 16px;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > .tools-config-threshold-grid
+  + div:not(:last-child) {
+  grid-column: 1;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > .tools-config-threshold-grid
+  + div
+  + div {
+  grid-column: 2;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > div:first-child {
+  margin-bottom: 4px !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > div:first-child
+  svg {
+  color: var(--mark) !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > div:first-child
+  > span {
+  color: var(--ink) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > div:nth-child(2) {
+  margin-bottom: 12px !important;
+  font-size: 12.5px !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > .tools-config-threshold-grid {
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > .tools-config-threshold-grid
+  > div {
+  padding: 12px 10px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  background: #f8fafd !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > .tools-config-threshold-grid
+  label {
+  margin-bottom: 8px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > .tools-config-threshold-grid
+  .input {
+  height: 44px;
+  padding: 0 8px;
+  font-size: 19px !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > .tools-config-threshold-grid
+  .input::placeholder {
+  font-size: 12px;
+  font-weight: 450;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > .tools-config-threshold-grid
+  > div:not(:has(> .input + div))
+  label {
+  color: var(--ink) !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > .tools-config-threshold-grid
+  > div:not(:has(> .input + div))
+  .input {
+  border-color: var(--line-hover) !important;
+  color: var(--ink) !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > .tools-config-threshold-grid
+  > div:not(:has(> .input + div))
+  .input:focus {
+  border-color: var(--mark) !important;
+}
+
+/* a value that is not allowed: the message is shown and the card turns red */
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  div:has(> .tools-config-threshold-grid)
+  > .tools-config-threshold-grid
+  > div:has(> .input + div) {
+  border-color: #dc2626 !important;
+  background: #fef5f6 !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .tools-config-footer {
+  margin-top: 18px !important;
+  border-top-color: var(--line) !important;
+}
+
+.portal-shell
+  .portal-page-shell
+  > .tools-config-layout
+  > .portal-table-block:last-child
+  .tools-config-footer
+  .btn {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+/* History pop-up */
+.portal-shell
+  .portal-page-shell:has(> .tools-config-layout)
+  > .modal-overlay
+  :is(th, td) {
+  color: var(--ink) !important;
+  font-size: 12.5px !important;
+}
+
+.portal-shell
+  .portal-page-shell:has(> .tools-config-layout)
+  > .modal-overlay
+  th {
+  background: #f5f7fb !important;
+  color: var(--muted) !important;
+  font-weight: 600 !important;
+}
+
+.portal-shell
+  .portal-page-shell:has(> .tools-config-layout)
+  > .modal-overlay
+  td
+  span {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.portal-shell
+  .portal-page-shell:has(> .tools-config-layout)
+  > .modal-overlay
+  .modal-body {
+  padding-top: 16px !important;
+}
+
+.portal-shell
+  .portal-page-shell:has(> .tools-config-layout)
+  > .deviation-panel {
+  margin-bottom: 20px;
+  border-radius: 20px;
+}
+
+@media (min-width: 901px) {
+  .portal-shell
+    .portal-page-shell
+    > .tools-config-layout
+    > .portal-table-block:last-child
+    .tools-config-job-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1240px) {
+  .portal-shell
+    .portal-page-shell:has(> .tools-config-layout)
+    > .tools-config-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portal-shell
+    .portal-page-shell
+    > .tools-config-layout
+    > .portal-table-block:first-child
+    > div:last-child {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .portal-shell
+    .portal-page-shell
+    > .tools-config-layout
+    > .portal-table-block:last-child
+    div:has(> .tools-config-threshold-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portal-shell
+    .portal-page-shell
+    > .tools-config-layout
+    > .portal-table-block:last-child
+    div:has(> .tools-config-threshold-grid)
+    > .tools-config-threshold-grid
+    + div
+    ~ div,
+  .portal-shell
+    .portal-page-shell
+    > .tools-config-layout
+    > .portal-table-block:last-child
+    div:has(> .tools-config-threshold-grid)
+    > .tools-config-threshold-grid
+    + div:not(:last-child) {
+    grid-column: 1;
+  }
+
+  .portal-shell
+    .portal-page-shell
+    > .tools-config-layout
+    > .portal-table-block:last-child
+    div:has(> .tools-config-threshold-grid)
+    > .tools-config-threshold-grid
+    + div
+    + div {
+    grid-column: 1;
+  }
+
+  .portal-shell
+    .portal-page-shell
+    > .tools-config-layout
+    > .portal-table-block:last-child
+    > div:last-child {
+    padding: 14px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .portal-shell
+    .portal-page-shell
+    > .tools-config-layout
+    > .portal-table-block:last-child
+    div:has(> .tools-config-threshold-grid)
+    > .tools-config-threshold-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .portal-shell
+    .portal-page-shell
+    > .tools-config-layout
+    > .portal-table-block:last-child
+    div:has(> .tools-config-threshold-grid)
+    > .tools-config-threshold-grid
+    > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Global License Rules ── */
+
+/* Both sections use the same frame and the same two columns of figures */
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section
+      > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .deployment-detail-section {
+  margin-top: 14px !important;
+  padding: 8px;
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section
+      > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .deployment-detail-section
+  > .deployment-detail-section-title {
+  margin: 0;
+  padding: 8px 10px 12px;
+  font-size: 15.5px;
+  font-weight: 500;
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section
+      > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section
+      > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  > div {
+  padding: 12px 16px;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section
+      > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  > div
+  > strong {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section
+      > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  > div
+  > div {
+  margin-top: 3px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  ) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* Search and Action together on the left, total on the right */
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .responsive-filter-row {
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
+  padding: 16px 10px;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .responsive-filter-row
+  > .responsive-search-block {
+  flex: 0 1 360px !important;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .responsive-filter-row
+  > div:nth-child(2) {
+  flex: 0 0 190px !important;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .responsive-filter-row
+  > div:last-child {
+  display: flex;
+  align-items: center;
+  flex: none !important;
+  gap: 5px;
+  min-height: 40px;
+  margin-left: auto;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .responsive-filter-row
+  > div:last-child
+  strong {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .responsive-filter-row
+  :is(.input, .select) {
+  width: 100%;
+  height: 40px;
+  padding-block: 0;
+  border-radius: 10px;
+  background-color: #fff;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .responsive-filter-row
+  .search-input {
+  border-color: #aab8d3;
+  box-shadow: 0 2px 8px rgba(61, 98, 176, 0.12);
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .responsive-filter-row
+  .search-input:focus {
+  border-color: var(--mark);
+  box-shadow: 0 0 0 3px rgba(61, 98, 176, 0.18);
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .responsive-filter-row
+  .search-input::placeholder {
+  color: var(--muted);
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .responsive-filter-row
+  svg {
+  color: var(--mark) !important;
+  pointer-events: none;
+}
+
+/* Table, with the count and rows per page joined to its top */
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .table-wrap {
+  order: 3;
+  margin: 0;
+  border-radius: 0 0 13px 13px;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .table-wrap
+  :is(th, td) {
+  padding: 11px 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .table-wrap
+  :is(th, td):first-child {
+  padding-left: 18px;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .table-wrap
+  td {
+  color: var(--ink);
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .table-wrap
+  td:first-child:not([colspan]) {
+  font-weight: 600;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .table-wrap
+  td
+  > div[style*="font-size"] {
+  font-size: 12px !important;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .table-wrap
+  :is(th, td):nth-child(5) {
+  width: 110px;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + * {
+  display: contents !important;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  :is(:has(select), :has(.pagination-info)):has(button),
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  :has(select):has(.pagination-info) {
+  display: contents !important;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  > *,
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  :has(button)
+  > * {
+  order: 4;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  > :has(button):not(:has(select)):not(:has(.pagination-info)),
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  .pagination-controls:not(:has(select)):not(:has(.pagination-info)),
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  :has(select):has(button)
+  > :has(button) {
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin: 12px 6px 4px 0;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  .pagination-info,
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  :has(select):not(:has(button)):not(.pagination-info *) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-sizing: border-box;
+  min-height: 56px;
+  margin: 0 !important;
+  padding: 9px 16px 9px 18px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  .pagination-info {
+  grid-column: 1 / -1;
+  order: 1;
+  justify-content: space-between;
+  border-radius: 13px 13px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  :has(select):not(:has(button)):not(.pagination-info):not(.pagination-info *) {
+  grid-column: 1 / -1;
+  order: 2;
+  justify-content: flex-end;
+  border-radius: 13px 13px 0 0;
+}
+
+/* when they are separate elements, they share one row */
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  ):has(.pagination-info):has(> :last-child select):not(
+    :has(.pagination-info select)
+  )
+  > :last-child
+  .pagination-info {
+  grid-column: 1;
+  border-radius: 13px 0 0 0;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  ):has(.pagination-info):has(> :last-child select):not(
+    :has(.pagination-info select)
+  )
+  > :last-child
+  :has(select):not(:has(button)) {
+  grid-column: 2;
+  border-radius: 0 13px 0 0;
+}
+
+/* parts nested inside the bar need no bar of their own */
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  :has(select):not(:has(button)):not(:has(.pagination-info))
+  :has(select) {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 9px;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  select {
+  width: auto;
+  min-width: 74px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line-hover);
+  border-radius: 9px;
+  background-color: #f5f7fb;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section
+  > .deployment-detail-section-title
+  + div
+  + .responsive-filter-row
+  + .detail-table-wrap
+  + *
+  select:hover {
+  border-color: var(--mark);
+  background-color: #fff;
+}
+
+/* Action icons with tooltips */
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  td
+  .btn-icon[data-tip] {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--muted);
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  td
+  .btn-icon[data-tip]:hover {
+  border-color: var(--brand);
+  background: var(--brand-light);
+  color: var(--brand);
+  box-shadow: none;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  td
+  [data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 5;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  td
+  [data-tip]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+/* History pop-up: the table text was 10px */
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section
+      > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .modal-overlay
+  .table-wrap
+  table
+  :is(th, td) {
+  padding: 10px 12px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 900px) {
+  .portal-shell
+    .deployment-details-page
+    > .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap
+    )
+    > .responsive-filter-row
+    > .responsive-search-block {
+    flex: 1 1 100% !important;
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .portal-shell
+    .deployment-details-page:has(
+      > .deployment-detail-section
+        > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap
+    )
+    > .deployment-detail-section
+    > .deployment-detail-section-title
+    + div
+    > div {
+    padding: 10px 12px;
+  }
+
+  .portal-shell
+    .deployment-details-page:has(
+      > .deployment-detail-section
+        > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap
+    )
+    > .deployment-detail-section
+    > .deployment-detail-section-title
+    + div
+    > div
+    > div {
+    font-size: 15.5px;
+  }
+
+  .portal-shell
+    .deployment-details-page
+    > .deployment-detail-section
+    > .deployment-detail-section-title
+    + div
+    + .responsive-filter-row
+    + .detail-table-wrap
+    + *
+    :is(.pagination-info, :has(select)) {
+    padding-inline: 10px;
+    font-size: 12.5px;
+    white-space: normal;
   }
 }
