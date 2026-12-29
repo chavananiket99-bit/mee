@@ -1,0 +1,616 @@
+.sector-admin-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sector-admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.sector-admin-header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: var(--navy);
+}
+
+.sector-admin-header p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+  flex-basis: 100%;
+}
+
+.sector-btn-primary,
+.sector-btn-edit,
+.sector-btn-publish,
+.sector-btn-unpublish,
+.sector-btn-delete,
+.sector-btn-cancel {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sector-btn-primary {
+  background-color: var(--brand);
+  color: white;
+}
+
+.sector-btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-dark);
+}
+
+.sector-btn-primary:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.sector-btn-edit {
+  background-color: white;
+  color: var(--navy);
+  border: 1px solid var(--line-hover);
+  padding: 6px 12px;
+  font-size: 12px;
+  margin-right: 8px;
+}
+
+.sector-btn-edit:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.sector-btn-publish {
+  background-color: var(--brand);
+  color: white;
+  padding: 6px 12px;
+  font-size: 12px;
+  margin-right: 8px;
+}
+
+.sector-btn-publish:hover {
+  background-color: var(--brand-dark);
+}
+
+.sector-btn-unpublish {
+  background-color: var(--navy);
+  color: white;
+  padding: 6px 12px;
+  font-size: 12px;
+  margin-right: 8px;
+}
+
+.sector-btn-unpublish:hover {
+  background-color: var(--navy-dark);
+}
+
+.sector-btn-delete {
+  background-color: #dc3545;
+  color: white;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.sector-btn-delete:hover {
+  background-color: #c82333;
+}
+
+.sector-btn-cancel {
+  background-color: #6c757d;
+  color: white;
+}
+
+.sector-btn-cancel:hover {
+  background-color: #5a6268;
+}
+
+.sector-loading {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+  font-size: 16px;
+}
+
+.sector-empty {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  color: #666;
+}
+
+.sector-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.sector-table thead {
+  background-color: #f5f5f5;
+  border-bottom: 2px solid #ddd;
+}
+
+.sector-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.sector-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.sector-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.sector-name {
+  font-weight: 500;
+  color: #0066cc;
+}
+
+.sector-name-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sector-name-link:hover {
+  text-decoration: underline;
+}
+
+.common-service-detail-header {
+  margin-bottom: 24px;
+}
+
+.common-service-detail-back {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--brand);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.common-service-detail-back:hover {
+  text-decoration: underline;
+}
+
+.common-service-detail-heading {
+  align-items: flex-start;
+}
+
+.common-service-detail-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 24px;
+  color: #666;
+  font-size: 14px;
+}
+
+.common-service-detail-count {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #edf5fb;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.common-service-layers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.common-service-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.common-service-layer {
+  padding: 6px 10px;
+  border: 1px solid #cfe0ed;
+  border-radius: 999px;
+  background: #f0f7fb;
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.common-service-table-panel {
+  overflow: hidden;
+  border: 1px solid #e2e7ec;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.common-service-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #e8edf1;
+}
+
+.common-service-table-toolbar h2,
+.common-service-table-toolbar p {
+  margin: 0;
+}
+
+.common-service-table-toolbar h2 {
+  color: var(--navy);
+  font-size: 18px;
+}
+
+.common-service-table-toolbar p {
+  margin-top: 4px;
+  color: #666;
+  font-size: 13px;
+}
+
+.common-service-search {
+  display: flex;
+}
+
+.inv-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.common-service-search input {
+  min-width: 250px;
+  padding: 9px 12px;
+  border: 1px solid #ccd5dd;
+  border-radius: 4px 0 0 4px;
+  font: inherit;
+}
+
+.common-service-search button {
+  padding: 9px 14px;
+  border: 1px solid var(--brand);
+  border-radius: 0 4px 4px 0;
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+}
+
+.sector-table-wrap {
+  overflow-x: auto;
+}
+
+.common-service-table {
+  margin-bottom: 0;
+  box-shadow: none;
+}
+
+.common-service-table th,
+.common-service-table td {
+  vertical-align: middle;
+}
+
+.common-service-table th:nth-child(3),
+.common-service-table th:nth-child(4) {
+  width: 160px;
+}
+
+.common-service-view-button {
+  padding: 6px 10px;
+  border: 1px solid var(--line-hover);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.common-service-view-button:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.common-service-view-button:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: #888;
+  cursor: default;
+}
+
+.common-service-pagination {
+  margin-top: 0;
+  border-radius: 0;
+}
+
+.common-service-detail-modal {
+  max-width: 680px;
+}
+
+.common-service-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.common-service-dialog-header h2,
+.common-service-dialog-header p {
+  margin: 0;
+}
+
+.common-service-dialog-header p {
+  margin-top: 5px;
+  color: #666;
+}
+
+.common-service-dialog-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef2f5;
+  color: #333;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.common-service-dialog-table {
+  margin-bottom: 0;
+}
+
+.common-service-dialog-layers {
+  margin: 4px 0;
+}
+
+.sector-description {
+  color: #666;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sector-status {
+  min-width: 100px;
+}
+
+.sector-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sector-badge.published {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.sector-badge.draft {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.sector-date {
+  color: #999;
+  font-size: 13px;
+}
+
+.sector-actions {
+  min-width: 300px;
+  white-space: nowrap;
+}
+
+.sector-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding: 20px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+}
+
+.sector-pagination button {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  background-color: white;
+  color: #333;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.sector-pagination button:hover:not(:disabled) {
+  background-color: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+
+.sector-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sector-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.sector-modal {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  width: 100%;
+  padding: 30px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.sector-modal h2 {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.sector-form-group {
+  margin-bottom: 20px;
+}
+
+.sector-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.required {
+  color: #dc3545;
+}
+
+.sector-form-group input[type="text"],
+.sector-form-group select,
+.sector-form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.sector-form-group input[type="text"]:focus,
+.sector-form-group select:focus,
+.sector-form-group textarea:focus {
+  outline: none;
+  border-color: #0066cc;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.sector-checkbox {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.sector-checkbox input[type="checkbox"] {
+  margin-right: 8px;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+}
+
+.sector-help-text {
+  margin: 8px 0 0 26px;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.sector-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.sector-modal-actions button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+@media (max-width: 768px) {
+  .sector-admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sector-table {
+    font-size: 12px;
+  }
+
+  .sector-table th,
+  .sector-table td {
+    padding: 8px 12px;
+  }
+
+  .sector-modal {
+    padding: 20px;
+  }
+
+  .sector-actions {
+    min-width: auto;
+    white-space: normal;
+  }
+
+  .sector-btn-edit,
+  .sector-btn-publish,
+  .sector-btn-unpublish,
+  .sector-btn-delete {
+    display: block;
+    width: 100%;
+    margin: 4px 0;
+  }
+
+  .common-service-table-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .common-service-search input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .common-service-table {
+    min-width: 650px;
+  }
+}
