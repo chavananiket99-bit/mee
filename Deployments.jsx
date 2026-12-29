@@ -45,7 +45,8 @@ function validateContactsForm(form) {
       }
 
       if (!name) {
-        errors[`${role}-${index}-name`] = "Name is required when email is entered";
+        errors[`${role}-${index}-name`] =
+          "Name is required when email is entered";
       } else if (name.length < 3) {
         errors[`${role}-${index}-name`] = "Name must be at least 3 characters";
       } else if (!/[A-Za-z]/.test(name)) {
@@ -53,7 +54,8 @@ function validateContactsForm(form) {
       }
 
       if (!email) {
-        errors[`${role}-${index}-email`] = "Email is required when name is entered";
+        errors[`${role}-${index}-email`] =
+          "Email is required when name is entered";
       } else if (!emailRegex.test(email)) {
         errors[`${role}-${index}-email`] = "Enter a valid email format";
       }
@@ -62,7 +64,8 @@ function validateContactsForm(form) {
 
   // Developer email cannot be blank if any other role has data
   if (hasOtherRoleData && !hasDeveloperData) {
-    errors["developer-required"] = "Add at least one Developer contact before saving.";
+    errors["developer-required"] =
+      "Add at least one Developer contact before saving.";
   }
 
   return {
@@ -142,17 +145,24 @@ export default function DeploymentsPage() {
   const [contactsHistoryLoading, setContactsHistoryLoading] = useState(false);
   const [contactsHistoryRows, setContactsHistoryRows] = useState([]);
   const [contactsHistoryError, setContactsHistoryError] = useState("");
-  const [highlightedNotifyProjectId, setHighlightedNotifyProjectId] = useState(null);
+  const [highlightedNotifyProjectId, setHighlightedNotifyProjectId] =
+    useState(null);
 
-  const roleTitles = useMemo(() => ({
-    developer: "Developer Email IDs",
-    tl: "TL Email IDs",
-    manager: "Manager Email IDs",
-    client: "Client Email IDs",
-  }), []);
+  const roleTitles = useMemo(
+    () => ({
+      developer: "Developer Email IDs",
+      tl: "TL Email IDs",
+      manager: "Manager Email IDs",
+      client: "Client Email IDs",
+    }),
+    [],
+  );
 
   const hasContactsChanges = useMemo(() => {
-    return JSON.stringify(canonicalizeContacts(contactsForm)) !== JSON.stringify(canonicalizeContacts(initialContactsForm));
+    return (
+      JSON.stringify(canonicalizeContacts(contactsForm)) !==
+      JSON.stringify(canonicalizeContacts(initialContactsForm))
+    );
   }, [contactsForm, initialContactsForm]);
 
   useEffect(() => {
@@ -217,7 +227,13 @@ export default function DeploymentsPage() {
   };
 
   useEffect(() => {
-    loadDeployments(page, pageSize, searchQuery, uatTollgateFilter, prodTollgateFilter);
+    loadDeployments(
+      page,
+      pageSize,
+      searchQuery,
+      uatTollgateFilter,
+      prodTollgateFilter,
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, pageSize, searchQuery, uatTollgateFilter, prodTollgateFilter]);
 
@@ -238,7 +254,10 @@ export default function DeploymentsPage() {
   const end = Math.min(page * pageSize, totalItems);
 
   const openContactsModal = async (row) => {
-    setSelectedProject({ id: row.id, name: row.project_name || row.job_name || "" });
+    setSelectedProject({
+      id: row.id,
+      name: row.project_name || row.job_name || "",
+    });
     setContactsError("");
     setContactsFieldErrors({});
     setSaveConfirmOpen(false);
@@ -327,13 +346,17 @@ export default function DeploymentsPage() {
     setContactsHistoryLoading(true);
     setContactsHistoryError("");
     try {
-      const { data } = await api.get(`/deployments/${selectedProject.id}/contacts/history`, {
-        params: { limit: 100 },
-      });
+      const { data } = await api.get(
+        `/deployments/${selectedProject.id}/contacts/history`,
+        {
+          params: { limit: 100 },
+        },
+      );
       setContactsHistoryRows(Array.isArray(data?.history) ? data.history : []);
     } catch (err) {
       setContactsHistoryRows([]);
-      const message = err?.response?.data?.detail || "Unable to load notification history";
+      const message =
+        err?.response?.data?.detail || "Unable to load notification history";
       setContactsHistoryError(message);
       notifyError(message);
     } finally {
@@ -375,10 +398,16 @@ export default function DeploymentsPage() {
     setContactsError("");
 
     const payload = {
-      developer: (contactsForm.developer || []).filter((item) => item.name || item.email),
+      developer: (contactsForm.developer || []).filter(
+        (item) => item.name || item.email,
+      ),
       tl: (contactsForm.tl || []).filter((item) => item.name || item.email),
-      manager: (contactsForm.manager || []).filter((item) => item.name || item.email),
-      client: (contactsForm.client || []).filter((item) => item.name || item.email),
+      manager: (contactsForm.manager || []).filter(
+        (item) => item.name || item.email,
+      ),
+      client: (contactsForm.client || []).filter(
+        (item) => item.name || item.email,
+      ),
     };
 
     try {
@@ -398,14 +427,15 @@ export default function DeploymentsPage() {
             has_notification_contacts: totalContacts > 0,
             notification_contact_count: totalContacts,
           };
-        })
+        }),
       );
       setHighlightedNotifyProjectId(selectedProject.id);
       setSaveConfirmOpen(false);
       closeContactsModal();
       notifySuccess("Notification contacts saved successfully.");
     } catch (err) {
-      const message = err?.response?.data?.detail || "Unable to save notification contacts";
+      const message =
+        err?.response?.data?.detail || "Unable to save notification contacts";
       setContactsError(message);
       notifyError(message);
     } finally {
@@ -417,11 +447,21 @@ export default function DeploymentsPage() {
     setExporting(true);
     try {
       const queryParts = [];
-      if (searchQuery) queryParts.push(`search=${encodeURIComponent(searchQuery)}`);
-      if (uatTollgateFilter) queryParts.push(`uat_tollgate=${encodeURIComponent(uatTollgateFilter)}`);
-      if (prodTollgateFilter) queryParts.push(`prod_tollgate=${encodeURIComponent(prodTollgateFilter)}`);
+      if (searchQuery)
+        queryParts.push(`search=${encodeURIComponent(searchQuery)}`);
+      if (uatTollgateFilter)
+        queryParts.push(
+          `uat_tollgate=${encodeURIComponent(uatTollgateFilter)}`,
+        );
+      if (prodTollgateFilter)
+        queryParts.push(
+          `prod_tollgate=${encodeURIComponent(prodTollgateFilter)}`,
+        );
       const query = queryParts.length ? `?${queryParts.join("&")}` : "";
-      await downloadProtectedFile(`/deployments/export/csv${query}`, "deployments.csv");
+      await downloadProtectedFile(
+        `/deployments/export/csv${query}`,
+        "deployments.csv",
+      );
     } catch (_err) {
       notifyError("Unable to export CSV");
     } finally {
@@ -442,10 +482,15 @@ export default function DeploymentsPage() {
       <section className="panel portal-section-panel deployment-title-band deployment-list-title-band">
         <div className="deployment-title-band-inner">
           <div className="deployment-title-group">
-            <span className="deployment-title-icon" />
+            {/* <span className="deployment-title-icon" /> */}
             <div>
-              <span className="deployment-title-main">Deployment Management</span>
-              <p className="deployment-title-sub">Manage release deployments, build history, and environment URLs across Dev, UAT, and Prod</p>
+              <span className="deployment-title-main">
+                Deployment Management
+              </span>
+              <p className="deployment-title-sub">
+                Manage release deployments, build history, and environment URLs
+                across Dev, UAT, and Prod
+              </p>
             </div>
           </div>
           <button
@@ -459,20 +504,60 @@ export default function DeploymentsPage() {
         </div>
       </section>
 
-      <section className="panel portal-section-panel deployment-detail-section" style={{ marginTop: 16 }}>
-        <div className="responsive-filter-row" style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", marginBottom: 12, flexWrap: "wrap" }}>
-          <div className="responsive-search-block" style={{ minWidth: 280, flex: "1 1 280px", maxWidth: 420 }}>
-            <label style={{ fontSize: 12, fontWeight: 600, color: "var(--ink)", display: "block", marginBottom: 6 }}>
+      <section
+        className="panel portal-section-panel deployment-detail-section"
+        style={{ marginTop: 16 }}
+      >
+        <div
+          className="responsive-filter-row"
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            gap: 12,
+            alignItems: "center",
+            marginBottom: 12,
+            flexWrap: "wrap",
+          }}
+        >
+          <div
+            className="responsive-search-block"
+            style={{ minWidth: 280, flex: "1 1 280px", maxWidth: 420 }}
+          >
+            <label
+              style={{
+                fontSize: 12,
+                fontWeight: 600,
+                color: "var(--ink)",
+                display: "block",
+                marginBottom: 6,
+              }}
+            >
               Search
             </label>
-            <div style={{ display: "flex", alignItems: "center", position: "relative" }}>
-              <Search size={14} style={{ position: "absolute", left: 10, color: "var(--muted)" }} />
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                position: "relative",
+              }}
+            >
+              <Search
+                size={14}
+                style={{
+                  position: "absolute",
+                  left: 10,
+                  color: "var(--muted)",
+                }}
+              />
               <input
                 className="input search-input"
                 value={searchInput}
                 onChange={(event) => setSearchInput(event.target.value)}
                 placeholder="Search job name, project name, URLs"
-                style={{ paddingLeft: 34, paddingRight: searchInput ? 34 : undefined }}
+                style={{
+                  paddingLeft: 34,
+                  paddingRight: searchInput ? 34 : undefined,
+                }}
               />
               {searchInput ? (
                 <button
@@ -492,7 +577,15 @@ export default function DeploymentsPage() {
             </div>
           </div>
           <div style={{ minWidth: 170, flex: "0 0 170px" }}>
-            <label style={{ fontSize: 12, fontWeight: 600, color: "var(--ink)", display: "block", marginBottom: 6 }}>
+            <label
+              style={{
+                fontSize: 12,
+                fontWeight: 600,
+                color: "var(--ink)",
+                display: "block",
+                marginBottom: 6,
+              }}
+            >
               UAT Tollgate
             </label>
             <select
@@ -509,7 +602,15 @@ export default function DeploymentsPage() {
             </select>
           </div>
           <div style={{ minWidth: 170, flex: "0 0 170px" }}>
-            <label style={{ fontSize: 12, fontWeight: 600, color: "var(--ink)", display: "block", marginBottom: 6 }}>
+            <label
+              style={{
+                fontSize: 12,
+                fontWeight: 600,
+                color: "var(--ink)",
+                display: "block",
+                marginBottom: 6,
+              }}
+            >
               Prod Tollgate
             </label>
             <select
@@ -525,7 +626,14 @@ export default function DeploymentsPage() {
               <option value="disabled">Disabled</option>
             </select>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              flexWrap: "wrap",
+            }}
+          >
             <div style={{ fontSize: 13, color: "var(--muted)" }}>
               Total Rows: <strong>{totalItems}</strong>
             </div>
@@ -533,12 +641,24 @@ export default function DeploymentsPage() {
               type="button"
               className="btn btn-outline"
               onClick={resetFilters}
-              disabled={loading || (!searchInput && uatTollgateFilter === "all" && prodTollgateFilter === "all")}
+              disabled={
+                loading ||
+                (!searchInput &&
+                  uatTollgateFilter === "all" &&
+                  prodTollgateFilter === "all")
+              }
             >
               Reset Filters
             </button>
-            <button type="button" className="btn btn-outline" onClick={exportCsv} disabled={exporting || loading}>
-              <Download size={14} /> {exporting ? "Exporting..." : "Export CSV"}
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={exportCsv}
+              disabled={exporting || loading}
+              data-tip={exporting ? "Exporting..." : "Export CSV"}
+              aria-label={exporting ? "Exporting..." : "Export CSV"}
+            >
+              <Download size={17} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -562,7 +682,9 @@ export default function DeploymentsPage() {
               {loading ? (
                 <tr>
                   <td colSpan={9}>
-                    <div className="spinner-wrap"><div className="spinner" /></div>
+                    <div className="spinner-wrap">
+                      <div className="spinner" />
+                    </div>
                   </td>
                 </tr>
               ) : rows.length ? (
@@ -571,30 +693,92 @@ export default function DeploymentsPage() {
                     <td>{(page - 1) * pageSize + index + 1}</td>
                     <td>{row.job_name || "-"}</td>
                     <td>{row.project_name || "-"}</td>
-                    <td>{row.project_dev_url ? <a href={`https://${row.project_dev_url}`} target="_blank" rel="noreferrer">https://{row.project_dev_url}</a> : "-"}</td>
-                    <td>{row.project_uat_url ? <a href={`https://${row.project_uat_url}`} target="_blank" rel="noreferrer">https://{row.project_uat_url}</a> : "-"}</td>
-                    <td>{row.project_prod_url ? <a href={`https://${row.project_prod_url}`} target="_blank" rel="noreferrer">https://{row.project_prod_url}</a> : "-"}</td>
-                    <td className={highlightedNotifyProjectId === row.id ? "deployment-notify-cell-updated" : undefined}>
+                    <td>
+                      {row.project_dev_url ? (
+                        <a
+                          href={`https://${row.project_dev_url}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          https://{row.project_dev_url}
+                        </a>
+                      ) : (
+                        "-"
+                      )}
+                    </td>
+                    <td>
+                      {row.project_uat_url ? (
+                        <a
+                          href={`https://${row.project_uat_url}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          https://{row.project_uat_url}
+                        </a>
+                      ) : (
+                        "-"
+                      )}
+                    </td>
+                    <td>
+                      {row.project_prod_url ? (
+                        <a
+                          href={`https://${row.project_prod_url}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          https://{row.project_prod_url}
+                        </a>
+                      ) : (
+                        "-"
+                      )}
+                    </td>
+                    <td
+                      className={
+                        highlightedNotifyProjectId === row.id
+                          ? "deployment-notify-cell-updated"
+                          : undefined
+                      }
+                    >
                       {row.has_assignee ? (
                         <span className="deployment-notify-pill ok">Yes</span>
                       ) : (
-                        <span className="deployment-notify-pill pending">No</span>
+                        <span className="deployment-notify-pill pending">
+                          No
+                        </span>
                       )}
                     </td>
-                    <td>{formatDateTime(row.latest_build_updated_at, { fallback: "WIP" })}</td>
+                    <td>
+                      {formatDateTime(row.latest_build_updated_at, {
+                        fallback: "WIP",
+                      })}
+                    </td>
                     <td>
                       <div className="deployment-list-actions">
-                        <a href={`/devsecops/deployments/${row.id}`} className="btn btn-primary btn-sm deployment-list-action-view" title="View deployment details">
-                          <Eye size={13} /> View Details
+                        <a
+                          href={`/devsecops/deployments/${row.id}`}
+                          className="btn btn-primary btn-sm deployment-list-action-view"
+                          data-tip="View Details"
+                          aria-label="View deployment details"
+                        >
+                          <Eye size={17} aria-hidden="true" />
                         </a>
                         {canEditContacts ? (
                           <button
                             type="button"
                             className={`btn btn-outline btn-sm deployment-list-action-edit ${row.has_notification_contacts ? "deployment-list-action-notify" : "deployment-list-action-configure"}`}
                             onClick={() => openContactsModal(row)}
-                            title={row.has_notification_contacts ? "Edit notification settings" : "Configure notification settings"}
+                            data-tip={
+                              row.has_notification_contacts
+                                ? "Edit Notify"
+                                : "Configure Notify"
+                            }
+                            aria-label={
+                              row.has_notification_contacts
+                                ? "Edit notification settings"
+                                : "Configure notification settings"
+                            }
                           >
-                            <Bell size={13} /> {row.has_notification_contacts ? "Edit Notify" : "Configure Notify"}
+                            <Bell size={17} aria-hidden="true" />
                           </button>
                         ) : null}
                       </div>
@@ -605,7 +789,9 @@ export default function DeploymentsPage() {
                 <tr>
                   <td colSpan={9}>
                     <div className="empty-state" style={{ padding: "18px 0" }}>
-                      <p className="empty-title" style={{ fontSize: 13 }}>No matching deployments found</p>
+                      <p className="empty-title" style={{ fontSize: 13 }}>
+                        No matching deployments found
+                      </p>
                     </div>
                   </td>
                 </tr>
@@ -634,7 +820,8 @@ export default function DeploymentsPage() {
         <div
           className="modal-overlay"
           onClick={(event) => {
-            if (event.target === event.currentTarget) setOnboardModalOpen(false);
+            if (event.target === event.currentTarget)
+              setOnboardModalOpen(false);
           }}
         >
           <div
@@ -646,18 +833,41 @@ export default function DeploymentsPage() {
             aria-describedby="onboard-modal-message"
           >
             <div className="modal-header">
-              <h2 className="modal-title" id="onboard-modal-title">On-board new project</h2>
-              <button type="button" className="modal-close" onClick={() => setOnboardModalOpen(false)} aria-label="Close">
+              <h2 className="modal-title" id="onboard-modal-title">
+                On-board new project
+              </h2>
+              <button
+                type="button"
+                className="modal-close"
+                onClick={() => setOnboardModalOpen(false)}
+                aria-label="Close"
+              >
                 <X size={16} />
               </button>
             </div>
             <div className="modal-body">
-              <p id="onboard-modal-message" style={{ margin: 0, fontSize: 14, color: "var(--muted)", lineHeight: 1.6 }}>
-                For new project onboarding, please contact the DevOps team: devops@mahindra.com.
+              <p
+                id="onboard-modal-message"
+                style={{
+                  margin: 0,
+                  fontSize: 14,
+                  color: "var(--muted)",
+                  lineHeight: 1.6,
+                }}
+              >
+                For new project onboarding, please contact the DevOps team:
+                devops@mahindra.com.
               </p>
             </div>
             <div className="modal-footer">
-              <button type="button" className="btn btn-primary" autoFocus onClick={() => setOnboardModalOpen(false)}>OK</button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                autoFocus
+                onClick={() => setOnboardModalOpen(false)}
+              >
+                OK
+              </button>
             </div>
           </div>
         </div>
@@ -670,9 +880,17 @@ export default function DeploymentsPage() {
             if (event.target === event.currentTarget) closeContactsModal();
           }}
         >
-          <div className="modal deployment-contact-modal" role="dialog" aria-modal="true">
+          <div
+            className="modal deployment-contact-modal"
+            role="dialog"
+            aria-modal="true"
+          >
             <div className="modal-header">
-              <h2 className="modal-title">Notification Emails - {selectedProject?.name || `Project #${selectedProject?.id || ""}`}</h2>
+              <h2 className="modal-title">
+                Notification Emails -{" "}
+                {selectedProject?.name ||
+                  `Project #${selectedProject?.id || ""}`}
+              </h2>
               <div className="deployment-contact-modal-actions">
                 <button
                   type="button"
@@ -683,7 +901,11 @@ export default function DeploymentsPage() {
                 >
                   <Eye size={14} />
                 </button>
-                <button className="modal-close" onClick={closeContactsModal} aria-label="Close">
+                <button
+                  className="modal-close"
+                  onClick={closeContactsModal}
+                  aria-label="Close"
+                >
                   <X size={16} />
                 </button>
               </div>
@@ -691,14 +913,17 @@ export default function DeploymentsPage() {
 
             <div className="modal-body">
               {contactsLoading ? (
-                <div className="spinner-wrap"><div className="spinner" /></div>
+                <div className="spinner-wrap">
+                  <div className="spinner" />
+                </div>
               ) : (
                 ["developer", "tl", "manager", "client"].map((role) => (
                   <section
                     key={role}
                     className="deployment-contact-role-block"
                     style={
-                      role === "developer" && contactsFieldErrors["developer-required"]
+                      role === "developer" &&
+                      contactsFieldErrors["developer-required"]
                         ? {
                             border: "1px solid #fecaca",
                             borderRadius: "10px",
@@ -710,28 +935,58 @@ export default function DeploymentsPage() {
                   >
                     <div className="deployment-contact-role-head">
                       <h4>{roleTitles[role]}</h4>
-                      <button type="button" className="btn btn-outline btn-sm deployment-list-action-add" onClick={() => addContactRow(role)}>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm deployment-list-action-add"
+                        onClick={() => addContactRow(role)}
+                      >
                         <Plus size={14} /> Add
                       </button>
                     </div>
 
-                    {role === "developer" && contactsFieldErrors["developer-required"] ? (
-                      <div className="field-error-text" style={{ marginBottom: 8 }}>
+                    {role === "developer" &&
+                    contactsFieldErrors["developer-required"] ? (
+                      <div
+                        className="field-error-text"
+                        style={{ marginBottom: 8 }}
+                      >
                         {contactsFieldErrors["developer-required"]}
                       </div>
                     ) : null}
 
                     {(contactsForm[role] || []).map((row, index) => (
-                      <div className="deployment-contact-row" key={`${role}-${index}`}>
+                      <div
+                        className="deployment-contact-row"
+                        key={`${role}-${index}`}
+                      >
                         <div>
                           <input
                             className="input"
                             placeholder="Name"
                             value={row.name || ""}
-                            onChange={(event) => updateContactField(role, index, "name", event.target.value)}
+                            onChange={(event) =>
+                              updateContactField(
+                                role,
+                                index,
+                                "name",
+                                event.target.value,
+                              )
+                            }
                           />
-                          {getFieldError(contactsFieldErrors, role, index, "name") ? (
-                            <div className="field-error-text">{getFieldError(contactsFieldErrors, role, index, "name")}</div>
+                          {getFieldError(
+                            contactsFieldErrors,
+                            role,
+                            index,
+                            "name",
+                          ) ? (
+                            <div className="field-error-text">
+                              {getFieldError(
+                                contactsFieldErrors,
+                                role,
+                                index,
+                                "name",
+                              )}
+                            </div>
                           ) : null}
                         </div>
                         <div>
@@ -740,13 +995,37 @@ export default function DeploymentsPage() {
                             type="email"
                             placeholder="Email"
                             value={row.email || ""}
-                            onChange={(event) => updateContactField(role, index, "email", event.target.value)}
+                            onChange={(event) =>
+                              updateContactField(
+                                role,
+                                index,
+                                "email",
+                                event.target.value,
+                              )
+                            }
                           />
-                          {getFieldError(contactsFieldErrors, role, index, "email") ? (
-                            <div className="field-error-text">{getFieldError(contactsFieldErrors, role, index, "email")}</div>
+                          {getFieldError(
+                            contactsFieldErrors,
+                            role,
+                            index,
+                            "email",
+                          ) ? (
+                            <div className="field-error-text">
+                              {getFieldError(
+                                contactsFieldErrors,
+                                role,
+                                index,
+                                "email",
+                              )}
+                            </div>
                           ) : null}
                         </div>
-                        <button type="button" className="btn btn-ghost btn-icon" onClick={() => removeContactRow(role, index)} title="Remove row">
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-icon"
+                          onClick={() => removeContactRow(role, index)}
+                          title="Remove row"
+                        >
                           <X size={14} />
                         </button>
                       </div>
@@ -769,12 +1048,20 @@ export default function DeploymentsPage() {
                   No changes yet.
                 </div>
               ) : null}
-              <button type="button" className="btn btn-outline" onClick={closeContactsModal}>Cancel</button>
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={closeContactsModal}
+              >
+                Cancel
+              </button>
               <button
                 type="button"
                 className="btn btn-primary"
                 onClick={openSaveContactsConfirm}
-                disabled={contactsSaving || contactsLoading || !hasContactsChanges}
+                disabled={
+                  contactsSaving || contactsLoading || !hasContactsChanges
+                }
               >
                 {contactsSaving ? "Saving..." : "Save"}
               </button>
@@ -797,19 +1084,33 @@ export default function DeploymentsPage() {
         <div
           className="modal-overlay"
           onClick={(event) => {
-            if (event.target === event.currentTarget) setContactsHistoryOpen(false);
+            if (event.target === event.currentTarget)
+              setContactsHistoryOpen(false);
           }}
         >
-          <div className="modal" role="dialog" aria-modal="true" style={{ maxWidth: 860 }}>
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            style={{ maxWidth: 860 }}
+          >
             <div className="modal-header">
-              <h2 className="modal-title">Notify Contacts History - {selectedProject?.name || "Project"}</h2>
-              <button className="modal-close" onClick={() => setContactsHistoryOpen(false)} aria-label="Close">
+              <h2 className="modal-title">
+                Notify Contacts History - {selectedProject?.name || "Project"}
+              </h2>
+              <button
+                className="modal-close"
+                onClick={() => setContactsHistoryOpen(false)}
+                aria-label="Close"
+              >
                 <X size={16} />
               </button>
             </div>
             <div className="modal-body">
               {contactsHistoryLoading ? (
-                <div className="spinner-wrap"><div className="spinner" /></div>
+                <div className="spinner-wrap">
+                  <div className="spinner" />
+                </div>
               ) : contactsHistoryRows.length ? (
                 <div className="table-wrap detail-table-wrap">
                   <table>
@@ -824,7 +1125,12 @@ export default function DeploymentsPage() {
                       {contactsHistoryRows.map((item) => (
                         <tr key={item.id}>
                           <td>{formatDateTime(item.created_at)}</td>
-                          <td>{formatChangedBy(item.created_by_name, item.created_by_email)}</td>
+                          <td>
+                            {formatChangedBy(
+                              item.created_by_name,
+                              item.created_by_email,
+                            )}
+                          </td>
                           <td>{item.what || "-"}</td>
                         </tr>
                       ))}
@@ -833,12 +1139,20 @@ export default function DeploymentsPage() {
                 </div>
               ) : (
                 <div className="empty-state" style={{ padding: "16px 0" }}>
-                  <p className="empty-title" style={{ fontSize: 13 }}>No notify history found</p>
+                  <p className="empty-title" style={{ fontSize: 13 }}>
+                    No notify history found
+                  </p>
                 </div>
               )}
             </div>
             <div className="modal-footer">
-              <button type="button" className="btn btn-outline" onClick={() => setContactsHistoryOpen(false)}>Close</button>
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={() => setContactsHistoryOpen(false)}
+              >
+                Close
+              </button>
             </div>
           </div>
         </div>
