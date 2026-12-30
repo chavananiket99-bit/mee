@@ -1,0 +1,121 @@
+.deviation-panel,
+.workflow-notification-panel {
+  --workflow-neutral: #4D4D4F;
+  --workflow-ink: #231F20;
+  --workflow-line: #E6E7E8;
+  color: var(--workflow-ink);
+  background: var(--panel, #FFFFFF);
+  letter-spacing: 0;
+}
+
+.deviation-panel {
+  padding: 18px;
+  margin: 0 0 18px;
+  border-block: 1px solid var(--workflow-line);
+  min-width: 0;
+  scroll-margin-top: 18px;
+}
+
+.deviation-section-head,
+.deviation-actions,
+.deviation-notice,
+.workflow-notification-header,
+.workflow-notification-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.deviation-section-head { justify-content: space-between; margin-bottom: 14px; }
+.deviation-section-head h3,
+.deviation-section-head h4 { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
+.deviation-actions { margin-block: 10px; }
+.deviation-panel .btn,
+.workflow-notification-panel .btn { border-radius: 6px; white-space: normal; justify-content: center; }
+.deviation-panel .btn-primary { background: var(--brand, #E31837); color: #FFFFFF; }
+.deviation-panel button:disabled,
+.workflow-notification-panel button:disabled { cursor: not-allowed; opacity: 0.6; }
+.deviation-panel label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+.deviation-panel .input { width: 100%; max-width: 100%; min-width: 0; border-radius: 6px; }
+.deviation-panel textarea { resize: vertical; }
+.deviation-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 16px; }
+.deviation-request-form { padding-block: 8px 18px; border-bottom: 1px solid var(--workflow-line); margin-bottom: 18px; }
+.deviation-details { border-top: 1px solid var(--workflow-line); padding-top: 18px; margin-top: 18px; min-width: 0; }
+.deviation-metadata { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; margin-block: 16px; }
+.deviation-metadata div { min-width: 0; }
+.deviation-metadata dt { font-size: 12px; color: var(--workflow-neutral); margin-bottom: 4px; }
+.deviation-metadata dd { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.deviation-report-reference { display: flex; align-items: center; gap: 8px; }
+.deviation-report-reference button { flex-shrink: 0; }
+.deviation-panel .table-wrap { max-width: 100%; overflow-x: auto; }
+.deviation-panel th,
+.deviation-panel td { font-size: 13px; }
+.deviation-panel td small { display: block; color: var(--workflow-neutral); margin-top: 5px; }
+.deviation-count-table { min-width: 480px; width: 100%; }
+.deviation-count-table td { font-variant-numeric: tabular-nums; }
+.deviation-file-cell { max-width: 220px; overflow-wrap: anywhere; }
+.deviation-status { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 8px; border: 1px solid var(--workflow-line); border-radius: 4px; }
+.deviation-status-pending_tl,
+.deviation-status-pending_compliance { border-left: 3px solid var(--brand, #E31837); }
+.deviation-status-approved { background: var(--workflow-line); }
+.deviation-status-cancelled { color: var(--workflow-neutral); }
+.deviation-notice { padding: 10px 12px; background: var(--workflow-line); margin-block: 12px; font-size: 13px; overflow-wrap: anywhere; justify-content: space-between; }
+.deviation-error { color: var(--brand, #E31837); font-size: 13px; margin-block: 12px; overflow-wrap: anywhere; }
+.deviation-remark { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+.deviation-reassign { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.deviation-reassign label { margin: 0; }
+.deviation-reassign .input { width: 200px; max-width: 100%; }
+.deviation-cancel { display: grid; gap: 8px; margin-block: 14px; }
+.deviation-cancel .btn { justify-self: start; }
+.deviation-audit { margin-block: 16px; font-size: 13px; }
+.deviation-audit summary { cursor: pointer; font-weight: 600; padding-block: 8px; }
+.deviation-audit ol { padding-left: 22px; }
+.deviation-audit li { padding-block: 6px; overflow-wrap: anywhere; }
+.deviation-audit li p { margin: 4px 0; }
+.deviation-empty { padding: 16px; color: var(--workflow-neutral, #4D4D4F); text-align: center; font-size: 13px; }
+.deviation-load-more { display: flex; margin: 14px auto; }
+
+.deviation-modal-overlay { z-index: 10050; }
+.modal.deviation-modal { width: min(1100px, 96vw); max-width: 1100px; max-height: calc(100vh - 32px); border-radius: 6px; }
+.deviation-modal .modal-header { flex: 0 0 auto; gap: 16px; }
+.deviation-modal-heading { min-width: 0; }
+.deviation-modal-heading > span { display: block; margin-top: 4px; color: var(--workflow-neutral); font-size: 12px; overflow-wrap: anywhere; }
+.deviation-modal .modal-close { flex: 0 0 36px; width: 36px; height: 36px; border: 1px solid var(--workflow-line); }
+.deviation-modal-body { min-height: 0; overscroll-behavior: contain; }
+.deviation-modal-body .deviation-details { margin-top: 0; padding-top: 0; border-top: 0; }
+.deviation-review-configuration { display: inline-flex; margin-top: 12px; }
+
+.workflow-notification-wrap { position: relative; display: flex; align-items: center; flex-shrink: 0; }
+.workflow-bell { display: grid; place-items: center; position: relative; width: 40px; height: 40px; border: 0; border-radius: 6px; color: inherit; background: transparent; cursor: pointer; }
+.workflow-bell:hover { background: rgba(255, 255, 255, 0.12); }
+.workflow-unread-count { position: absolute; top: 0; right: -2px; min-width: 19px; height: 19px; display: grid; place-items: center; padding-inline: 3px; border-radius: 10px; color: var(--brand, #E31837); background: #FFFFFF; font-size: 10px; font-weight: 700; }
+.workflow-notification-panel { position: absolute; top: calc(100% + 12px); right: 0; z-index: 10020; width: 440px; max-width: calc(100vw - 24px); max-height: min(600px, calc(100dvh - 110px)); display: flex; flex-direction: column; border: 1px solid var(--workflow-line); border-radius: 6px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.workflow-notification-header { padding: 14px; justify-content: space-between; flex-shrink: 0; }
+.workflow-notification-header h3 { font-size: 16px; margin: 0; }
+.workflow-notification-header h3 span { font-size: 12px; font-weight: 400; color: var(--workflow-neutral); }
+.workflow-notification-toolbar { padding: 0 14px 12px; justify-content: space-between; border-bottom: 1px solid var(--workflow-line); flex-shrink: 0; }
+.workflow-notification-scroll { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; min-height: 0; scrollbar-gutter: stable; }
+.workflow-notification-item { position: relative; display: flex; align-items: flex-start; gap: 6px; padding: 12px; border-bottom: 1px solid var(--workflow-line); border-left: 3px solid transparent; }
+.workflow-notification-item.unread { border-left-color: var(--brand, #E31837); }
+.workflow-notification-open { position: relative; flex: 1; min-width: 0; border: 0; background: transparent; color: inherit; cursor: pointer; display: grid; gap: 6px; padding: 0 20px 0 0; text-align: left; font: inherit; font-size: 13px; overflow-wrap: anywhere; }
+.workflow-notification-project { font-weight: 700; }
+.workflow-notification-open small { color: var(--workflow-neutral); font-size: 11px; }
+.workflow-notification-open > svg { position: absolute; right: 0; top: 2px; }
+.workflow-notification-scroll > .deviation-error { padding-inline: 14px; }
+.workflow-bell:focus-visible,
+.workflow-notification-panel :focus-visible,
+.deviation-panel :focus-visible { outline: 2px solid var(--brand, #E31837); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .deviation-panel { padding: 12px; }
+  .deviation-form-grid,
+  .deviation-metadata { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .deviation-reassign { margin-left: 0; width: 100%; }
+  .deviation-reassign .input { flex: 1; width: auto; }
+  .workflow-notification-panel { position: fixed; top: 82px; right: 12px; width: calc(100vw - 24px); max-height: calc(100dvh - 100px); }
+  .deviation-modal-overlay { padding: 8px; }
+  .modal.deviation-modal { width: 100%; max-width: none; max-height: calc(100dvh - 16px); }
+  .deviation-modal .modal-header { padding: 12px; }
+  .deviation-modal-body { padding: 12px; }
+}
