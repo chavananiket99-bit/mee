@@ -5010,17 +5010,18 @@ body {
   gap: 1px;
 }
 
+/* four separate cards with space between them */
 .portal-shell .portal-overview-grid {
+  gap: 10px;
   padding: 0;
-  overflow: hidden;
-  background: var(--row-line);
-  border-radius: 11px;
-  box-shadow: var(--card-shadow);
+  background: none;
 }
 
 .portal-shell .portal-overview-item {
   padding: 16px 16px 18px;
+  border-radius: 10px;
   background: #fff;
+  box-shadow: var(--card-shadow);
   text-align: left;
 }
 
@@ -5060,7 +5061,7 @@ body {
 
 .portal-shell .portal-overview-item strong {
   color: var(--ink);
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 400;
   font-stretch: 112%;
 }
@@ -5369,7 +5370,7 @@ body {
 .portal-shell .portal-main .dv2-kpi-value {
   margin: 8px 0 4px;
   color: var(--ink);
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 400;
   font-stretch: 112%;
   line-height: 1;
@@ -5381,6 +5382,20 @@ body {
   font-size: 12px;
   font-weight: 450;
   line-height: 1.35;
+}
+
+/* Lower "Deployment Overview": four separate cards, same as the upper one */
+.portal-shell .portal-main .dv2-kpi-grid {
+  gap: 10px;
+  overflow: visible;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.portal-shell .portal-main .dv2-kpi-grid > .dv2-kpi-card {
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
 }
 
 /* Severity and license numbers */
@@ -5418,8 +5433,8 @@ body {
 }
 
 .portal-shell .portal-main .dv2-stat-item-value {
-  font-size: 23px;
-  font-weight: 500;
+  font-size: 19px;
+  font-weight: 400;
   font-stretch: 112%;
   line-height: 1;
 }
@@ -5765,8 +5780,8 @@ body {
   display: block;
   margin-top: 2px;
   color: var(--ink);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 /* Upcoming tools */
@@ -5899,18 +5914,6 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .portal-shell .portal-main .dv2-kpi-card:nth-child(1) {
-    border-radius: 13px 0 0 0;
-  }
-  .portal-shell .portal-main .dv2-kpi-card:nth-child(2) {
-    border-radius: 0 13px 0 0;
-  }
-  .portal-shell .portal-main .dv2-kpi-card:nth-child(3) {
-    border-radius: 0 0 0 13px;
-  }
-  .portal-shell .portal-main .dv2-kpi-card:nth-child(4) {
-    border-radius: 0 0 13px 0;
-  }
   .portal-shell .portal-main .dv2-row-3 .dv2-stat-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
