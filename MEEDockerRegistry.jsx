@@ -22,7 +22,7 @@ export default function MDEDockerRegistry() {
   const [showDeleteTechConfirm, setShowDeleteTechConfirm] = useState(false);
   const [deletingTechId, setDeletingTechId] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  
+
   const isAdmin = user && resolveRole(user) === ROLE_ADMIN;
 
   // Load technologies on mount
@@ -198,13 +198,18 @@ export default function MDEDockerRegistry() {
 
   const handleEditTechnology = async (formData) => {
     try {
-      await api.put(`/docker-registry/admin/technologies/${editingTech.id}`, formData);
+      await api.put(
+        `/docker-registry/admin/technologies/${editingTech.id}`,
+        formData,
+      );
       notifySuccess("Technology updated successfully!");
       setShowEditTechModal(false);
       setEditingTech(null);
       loadTechnologies();
     } catch (error) {
-      notifyError(error.response?.data?.detail || "Failed to update technology");
+      notifyError(
+        error.response?.data?.detail || "Failed to update technology",
+      );
     }
   };
 
@@ -215,7 +220,7 @@ export default function MDEDockerRegistry() {
 
   const handleConfirmDeleteTechnology = async () => {
     if (!deletingTechId) return;
-    
+
     setIsDeleting(true);
     try {
       await api.delete(`/docker-registry/admin/technologies/${deletingTechId}`);
@@ -224,7 +229,9 @@ export default function MDEDockerRegistry() {
       setDeletingTechId(null);
       loadTechnologies();
     } catch (error) {
-      notifyError(error.response?.data?.detail || "Failed to delete technology");
+      notifyError(
+        error.response?.data?.detail || "Failed to delete technology",
+      );
     } finally {
       setIsDeleting(false);
     }
@@ -248,8 +255,19 @@ export default function MDEDockerRegistry() {
   return (
     <div className="portal-page-shell">
       {/* Header Section - Mahindra Theme */}
-      <section className="panel portal-section-panel deployment-title-band" style={{ marginBottom: 24 }}>
-        <div className="deployment-title-band-inner" style={{ display: "flex", alignItems: "center", gap: "16px", width: "100%" }}>
+      <section
+        className="panel portal-section-panel deployment-title-band"
+        style={{ marginBottom: 24 }}
+      >
+        <div
+          className="deployment-title-band-inner"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "16px",
+            width: "100%",
+          }}
+        >
           <div className="deployment-title-group">
             <span className="deployment-title-icon">📦</span>
             <div>
@@ -329,7 +347,10 @@ export default function MDEDockerRegistry() {
         <DeleteConfirmModal
           title="Delete Technology"
           message="Are you sure you want to delete this technology? All associated images will be removed."
-          itemName={technologies.find(t => t.id === deletingTechId)?.display_name || "Technology"}
+          itemName={
+            technologies.find((t) => t.id === deletingTechId)?.display_name ||
+            "Technology"
+          }
           onConfirm={handleConfirmDeleteTechnology}
           onCancel={handleCancelDeleteTechnology}
           isLoading={isDeleting}
