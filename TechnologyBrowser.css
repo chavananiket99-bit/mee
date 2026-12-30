@@ -1,0 +1,278 @@
+/* Technology Browser Component */
+
+.tech-browser-container {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tech-browser-header {
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.tech-browser-header h2 {
+  font-size: 24px;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.tech-browser-subtext {
+  color: #7f8c8d;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Empty state */
+.tech-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #7f8c8d;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.tech-empty-state p {
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Tech Grid */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.tech-card {
+  background: white;
+  border: 1px solid #ecf0f1;
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+}
+
+.tech-card:hover {
+  box-shadow: 0 12px 32px rgba(52, 152, 219, 0.15);
+  transform: translateY(-6px);
+  border-color: #3498db;
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.02), rgba(52, 152, 219, 0.04));
+}
+
+.tech-card-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.tech-card-icon {
+  font-size: 32px;
+  line-height: 1;
+  opacity: 0.8;
+  min-width: 32px;
+}
+
+.tech-card-top h3 {
+  font-size: 18px;
+  color: #2c3e50;
+  margin: 0;
+  font-weight: 600;
+}
+
+.tech-description {
+  color: #7f8c8d;
+  font-size: 13px;
+  margin: 8px 0 16px 0;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.tech-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.tech-version-badge {
+  display: inline-block;
+  background: #ecf0f1;
+  color: #2c3e50;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tech-card-arrow {
+  color: #3498db;
+  font-size: 18px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tech-card:hover .tech-card-arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* Admin actions */
+.tech-card-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tech-card:hover .tech-card-actions {
+  opacity: 1;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  background: white;
+  border: 1px solid #ecf0f1;
+  padding: 0;
+}
+
+.btn-icon:hover:not(:disabled) {
+  background: #f8f9fa;
+  border-color: #bdc3c7;
+}
+
+.btn-icon.delete:hover:not(:disabled) {
+  background: #fee;
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.btn-icon:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading state */
+.tech-browser-loading {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.tech-browser-loading .spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #ecf0f1;
+  border-top-color: #3498db;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tech-browser-loading p {
+  color: #7f8c8d;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tech-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .tech-card {
+    padding: 18px;
+    min-height: 200px;
+  }
+
+  .tech-card-top {
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .tech-card-icon {
+    font-size: 28px;
+  }
+
+  .tech-card-top h3 {
+    font-size: 16px;
+  }
+
+  .tech-browser-header h2 {
+    font-size: 20px;
+  }
+
+  .tech-browser-subtext {
+    font-size: 13px;
+  }
+
+  .tech-card-actions {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .tech-card {
+    padding: 16px;
+  }
+
+  .tech-browser-header {
+    margin-bottom: 20px;
+  }
+
+  .tech-browser-header h2 {
+    font-size: 18px;
+  }
+
+  .tech-card-arrow {
+    display: none;
+  }
+
+  .tech-card-actions {
+    opacity: 1;
+  }
+}
+
