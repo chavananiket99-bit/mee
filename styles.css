@@ -4131,7 +4131,6 @@ body {
   background: var(--glass);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-edge);
   border-radius: 10px;
   box-shadow: var(--lift);
 }
@@ -4157,7 +4156,6 @@ body {
   background: var(--glass);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-edge);
   border-radius: 10px;
   box-shadow: var(--lift);
 }
@@ -4725,7 +4723,8 @@ body {
 .portal-shell .portal-table-block,
 .portal-shell .deployment-list-legacy .portal-table-block {
   background: var(--glass);
-  border: 1px solid var(--glass-edge);
+  /* border: 1px solid var(--glass-edge); */
+  border: 0;
   border-radius: 10px;
   box-shadow: var(--lift);
 }
@@ -5085,7 +5084,7 @@ body {
   margin: 0 0 16px;
   padding: 11px 14px 11px 20px;
   background: rgba(255, 255, 255, 0.82);
-  border: 1px solid #fff;
+  border: 0;
   border-radius: 10px;
   box-shadow: var(--lift);
 }
@@ -5222,7 +5221,7 @@ body {
   margin: 0;
   padding: 13px 12px 11px 20px;
   background: var(--glass);
-  border: 1px solid var(--glass-edge);
+  border: 0;
   border-bottom: 0;
   border-radius: 10px 10px 0 0;
   box-shadow: none;
@@ -5268,7 +5267,7 @@ body {
   margin: 0;
   padding: 0 8px 8px;
   background: var(--glass);
-  border: 1px solid var(--glass-edge);
+  border: 0;
   border-top: 0;
   border-radius: 0 0 10px 10px;
   box-shadow: var(--lift);
