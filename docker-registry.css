@@ -2,24 +2,24 @@
 
 /* Color Variables (from Mahindra theme) */
 :root {
-  --brand: #E31837;
-  --brand-dark: #B8102A;
-  --brand-light: #FFF5F7;
+  --brand: #e31837;
+  --brand-dark: #b8102a;
+  --brand-light: #fff5f7;
   --brand-bg: rgba(227, 24, 55, 0.08);
-  --navy: #1D3557;
-  --navy-dark: #0F1724;
-  --ink: #1A2332;
-  --muted: #64748B;
-  --panel: #FFFFFF;
-  --panel-2: #F6F8FB;
-  --bg: #EEF1F5;
-  --line: #D0D5DD;
-  --line-hover: #B0B5BD;
+  --navy: #1d3557;
+  --navy-dark: #0f1724;
+  --ink: #1a2332;
+  --muted: #64748b;
+  --panel: #ffffff;
+  --panel-2: #f6f8fb;
+  --bg: #eef1f5;
+  --line: #d0d5dd;
+  --line-hover: #b0b5bd;
   --success: #059669;
-  --warning: #D97706;
-  --danger: #DC2626;
-  --danger-light: #FEE2E2;
-  --danger-bg: #FCA5A5;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+  --danger-bg: #fca5a5;
   --t: all 0.3s ease;
   --r: 6px;
   --r-sm: 4px;
@@ -220,7 +220,7 @@
   background-color: var(--brand-bg);
   padding: 4px 8px;
   border-radius: var(--r-sm);
-  font-family: 'Monaco', 'Courier New', monospace;
+  font-family: "Monaco", "Courier New", monospace;
   font-size: 11px;
   color: var(--brand);
   font-weight: 600;
@@ -239,18 +239,18 @@
 
 .badge-latest,
 .badge-stable {
-  background-color: #D1FAE5;
-  color: #065F46;
+  background-color: #d1fae5;
+  color: #065f46;
 }
 
 .badge-beta {
-  background-color: #FEF3C7;
-  color: #92400E;
+  background-color: #fef3c7;
+  color: #92400e;
 }
 
 .badge-deprecated {
-  background-color: #FEE2E2;
-  color: #991B1B;
+  background-color: #fee2e2;
+  color: #991b1b;
 }
 
 .status-badge {
@@ -263,18 +263,18 @@
 }
 
 .status-published {
-  background-color: #D1FAE5;
-  color: #065F46;
+  background-color: #d1fae5;
+  color: #065f46;
 }
 
 .status-draft {
-  background-color: #E5E7EB;
+  background-color: #e5e7eb;
   color: #374151;
 }
 
 .status-deprecated {
-  background-color: #FEE2E2;
-  color: #991B1B;
+  background-color: #fee2e2;
+  color: #991b1b;
 }
 
 .version-action,
@@ -507,4 +507,364 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   GLASS THEME for the Docker Hub pages (added at the end; nothing above changed)
+   Style only. To go back to the old look, delete from here to the end.
+   ========================================================================== */
+
+/* ── 1. Keep this file from changing the other pages ──
+   The rules above for colours, .btn, .badge and the title apply to the whole
+   app as soon as this file loads. These lines put the shared look back. */
+.portal-shell {
+  --brand-dark: #b9102b;
+  --brand-light: #fdecef;
+  --ink: #182231;
+  --muted: #465266;
+  --panel-2: #f5f7fb;
+  --line: #dfe3ea;
+  --line-hover: #c3cbd8;
+  --danger-light: #fef2f2;
+  --danger-bg: #fee2e2;
+  --t: 140ms ease;
+  --r: 10px;
+  --r-sm: 6px;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* page titles have no icon, as on every other page */
+.portal-shell .deployment-title-icon {
+  display: none !important;
+}
+
+.portal-shell .deployment-title-group {
+  flex: 0 1 auto;
+  gap: 8px;
+}
+
+.portal-shell :is(.deployment-title-main, .deployment-title-sub) {
+  overflow: visible;
+  white-space: normal;
+}
+
+.portal-shell
+  .badge:not(.badge-latest, .badge-stable, .badge-beta, .badge-deprecated) {
+  display: inline-flex;
+  margin-left: 0;
+  border-radius: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.portal-shell .btn-primary:hover:not(:disabled) {
+  transform: none;
+}
+
+:where(.portal-shell) .btn-sm {
+  padding: 5px 10px;
+}
+
+:where(.portal-shell) .btn-icon {
+  padding: 6px;
+}
+
+/* ── 2. Docker Hub page ── */
+
+.portal-shell
+  .deployment-title-band:has(
+    + div :is(.tech-grid, .tech-loading, .no-technologies)
+  ),
+.portal-shell
+  .deployment-title-band:has(
+    + div > :is(.technologies-grid-container, .tech-loading, .no-technologies)
+  ) {
+  margin-bottom: 0 !important;
+}
+
+.portal-shell
+  .deployment-title-band
+  + div:has(
+    .tech-grid,
+    .technologies-grid-container,
+    .tech-loading,
+    .no-technologies
+  ) {
+  margin-top: 16px !important;
+}
+
+.portal-shell
+  .portal-page-shell:has(
+    .tech-grid,
+    .technologies-grid-container,
+    .tech-loading,
+    .no-technologies
+  )
+  > .deployment-title-band
+  .btn-primary {
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+.portal-shell .technologies-grid-container {
+  padding: 8px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 10px;
+  background: var(--glass);
+  box-shadow: var(--lift);
+}
+
+.portal-shell .tech-grid {
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 8px;
+  padding: 0;
+}
+
+.portal-shell .tech-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 12px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+  transition:
+    border-color var(--t),
+    box-shadow var(--t);
+}
+
+.portal-shell .tech-card:hover,
+.portal-shell .tech-card:focus-within {
+  border-color: #aab8d3;
+  box-shadow: 0 6px 18px -8px rgba(38, 48, 82, 0.35);
+  transform: none;
+}
+
+.portal-shell .tech-card-top {
+  gap: 11px;
+  margin-bottom: 9px;
+}
+
+/* room for the edit and delete buttons */
+.portal-shell .tech-card:has(.tech-card-actions) .tech-card-top {
+  padding-right: 66px;
+}
+
+.portal-shell .tech-card-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #eef2f9;
+  font-size: 20px;
+}
+
+.portal-shell .tech-card-top h3 {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.portal-shell .tech-description {
+  flex: 1;
+  margin-bottom: 11px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.portal-shell .tech-card-footer {
+  padding-top: 10px;
+  border-top-color: var(--row-line);
+}
+
+.portal-shell .tech-version-badge {
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: #e6eefc;
+  color: #234a96;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.portal-shell .tech-card-arrow {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.portal-shell .tech-card:hover .tech-card-arrow {
+  color: var(--brand);
+}
+
+.portal-shell .tech-card-actions {
+  top: 17px;
+  right: 14px;
+}
+
+.portal-shell .tech-card-actions .btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.portal-shell .tech-card-actions .btn-icon:hover:not(:disabled) {
+  border-color: var(--brand);
+  background: var(--brand-light);
+  color: var(--brand);
+}
+
+.portal-shell :is(.tech-loading, .no-technologies, .tech-empty-state) {
+  min-height: 180px;
+  padding: 32px 20px;
+  border: 8px solid var(--glass);
+  border-radius: 10px;
+  background: #fff padding-box;
+  box-shadow: var(--lift);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.portal-shell .technologies-grid-container .tech-empty-state {
+  border: 0;
+  border-radius: 13px;
+  box-shadow: none;
+}
+
+.portal-shell .btn-secondary,
+.portal-shell .btn-secondary:hover:not(:disabled) {
+  border: 1px solid var(--line-hover);
+  background: #fff;
+  box-shadow: none;
+  color: var(--ink);
+  transform: none;
+}
+
+.portal-shell .btn-secondary:hover:not(:disabled) {
+  background: #f5f7fb;
+}
+
+/* ── 3. Versions of one technology ── */
+
+.portal-shell .version-controls {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border: 1px solid #fff;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--lift);
+}
+
+.portal-shell .sort-select {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line-hover);
+  border-radius: 9px;
+}
+
+.portal-shell .sort-select:is(:hover, :focus) {
+  border-color: var(--mark);
+  box-shadow: 0 0 0 3px rgba(61, 98, 176, 0.18);
+}
+
+.portal-shell .versions-table-wrapper {
+  border: 0;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+
+.portal-shell .versions-table thead {
+  border-bottom: 0;
+  background: #f5f7fb;
+}
+
+.portal-shell .versions-table th {
+  padding: 11px 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.portal-shell .version-row {
+  border-bottom: 0;
+}
+
+.portal-shell .version-row td {
+  padding: 11px 12px;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.portal-shell .version-row:hover {
+  background: #f2f6fd;
+}
+
+.portal-shell :is(.versions-table th, .version-row td):first-child {
+  padding-left: 18px;
+}
+
+.portal-shell .tag-code {
+  background: #eef2f9;
+  color: #234a96;
+  font-size: 12px;
+}
+
+.portal-shell .status-badge,
+.portal-shell
+  .badge:is(.badge-latest, .badge-stable, .badge-beta, .badge-deprecated) {
+  padding: 4px 11px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: capitalize;
+}
+
+.portal-shell :is(.status-published, .badge-latest, .badge-stable) {
+  background: #ddf3e7;
+  color: #0a5c3a;
+}
+
+.portal-shell .badge-beta {
+  background: #fcefcf;
+  color: #734a00;
+}
+
+.portal-shell .status-draft {
+  background: #e9edf4;
+  color: var(--ink);
+}
+
+.portal-shell :is(.status-deprecated, .badge-deprecated) {
+  background: #fdecef;
+  color: #a30f27;
+}
+
+.portal-shell .btn-copy {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+
+.portal-shell .btn-copy:hover:not(:disabled) {
+  box-shadow: none;
+  transform: none;
 }
