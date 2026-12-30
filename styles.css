@@ -4726,7 +4726,7 @@ body {
 .portal-shell .deployment-list-legacy .portal-table-block {
   background: var(--glass);
   border: 1px solid var(--glass-edge);
-  border-radius: 20px;
+  border-radius: 10px;
   box-shadow: var(--lift);
 }
 
@@ -5015,7 +5015,7 @@ body {
   padding: 0;
   overflow: hidden;
   background: var(--row-line);
-  border-radius: 13px;
+  border-radius: 11px;
   box-shadow: var(--card-shadow);
 }
 
@@ -5086,7 +5086,7 @@ body {
   padding: 11px 14px 11px 20px;
   background: rgba(255, 255, 255, 0.82);
   border: 1px solid #fff;
-  border-radius: 20px;
+  border-radius: 10px;
   box-shadow: var(--lift);
 }
 
@@ -5224,7 +5224,7 @@ body {
   background: var(--glass);
   border: 1px solid var(--glass-edge);
   border-bottom: 0;
-  border-radius: 20px 20px 0 0;
+  border-radius: 10px 10px 0 0;
   box-shadow: none;
 }
 
@@ -5270,7 +5270,7 @@ body {
   background: var(--glass);
   border: 1px solid var(--glass-edge);
   border-top: 0;
-  border-radius: 0 0 20px 20px;
+  border-radius: 0 0 10px 10px;
   box-shadow: var(--lift);
 }
 
@@ -5352,10 +5352,10 @@ body {
 }
 
 .portal-shell .portal-main .dv2-kpi-card:first-child {
-  border-radius: 13px 0 0 13px;
+  border-radius: 11px 0 0 11px;
 }
 .portal-shell .portal-main .dv2-kpi-card:last-child {
-  border-radius: 0 13px 13px 0;
+  border-radius: 0 11px 11px 0;
 }
 
 .portal-shell .portal-main .dv2-kpi-label {
@@ -6468,7 +6468,7 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   padding: 8px !important;
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 .portal-shell
@@ -7632,7 +7632,7 @@ body {
   .portal-page-shell:has(> .tools-config-layout)
   > .deviation-panel {
   margin-bottom: 20px;
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 @media (min-width: 901px) {
@@ -7729,16 +7729,21 @@ body {
   }
 }
 
-/* ── Global License Rules ── */
+/* ── Global License Rules and Package Inventory ── */
 
 /* Both sections use the same frame and the same two columns of figures */
 .portal-shell
   .deployment-details-page:has(
     > .deployment-detail-section
-      > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
   )
   > .deployment-detail-section {
   margin-top: 14px !important;
@@ -7748,10 +7753,15 @@ body {
 .portal-shell
   .deployment-details-page:has(
     > .deployment-detail-section
-      > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
   )
   > .deployment-detail-section
   > .deployment-detail-section-title {
@@ -7764,14 +7774,19 @@ body {
 .portal-shell
   .deployment-details-page:has(
     > .deployment-detail-section
-      > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
   )
   > .deployment-detail-section
   > .deployment-detail-section-title
-  + div {
+  + div:not(.responsive-filter-row) {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 8px !important;
   margin: 0 !important;
@@ -7780,14 +7795,19 @@ body {
 .portal-shell
   .deployment-details-page:has(
     > .deployment-detail-section
-      > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
   )
   > .deployment-detail-section
   > .deployment-detail-section-title
-  + div
+  + div:not(.responsive-filter-row)
   > div {
   padding: 12px 16px;
   border-radius: 13px;
@@ -7798,14 +7818,19 @@ body {
 .portal-shell
   .deployment-details-page:has(
     > .deployment-detail-section
-      > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
   )
   > .deployment-detail-section
   > .deployment-detail-section-title
-  + div
+  + div:not(.responsive-filter-row)
   > div
   > strong {
   color: var(--muted);
@@ -7816,14 +7841,19 @@ body {
 .portal-shell
   .deployment-details-page:has(
     > .deployment-detail-section
-      > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
   )
   > .deployment-detail-section
   > .deployment-detail-section-title
-  + div
+  + div:not(.responsive-filter-row)
   > div
   > div {
   margin-top: 3px;
@@ -7836,11 +7866,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   ) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -7848,11 +7885,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > * {
   grid-column: 1 / -1;
@@ -7862,11 +7906,18 @@ body {
 /* Search and Action together on the left, total on the right */
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .responsive-filter-row {
   align-items: flex-end !important;
@@ -7877,11 +7928,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .responsive-filter-row
   > .responsive-search-block {
@@ -7890,24 +7948,38 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .responsive-filter-row
-  > div:nth-child(2) {
+  > div:nth-child(2):not(:last-child) {
   flex: 0 0 190px !important;
 }
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .responsive-filter-row
   > div:last-child {
@@ -7921,11 +7993,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .responsive-filter-row
   > div:last-child
@@ -7937,11 +8016,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .responsive-filter-row
   :is(.input, .select) {
@@ -7956,11 +8042,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .responsive-filter-row
   .search-input {
@@ -7970,11 +8063,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .responsive-filter-row
   .search-input:focus {
@@ -7984,11 +8084,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .responsive-filter-row
   .search-input::placeholder {
@@ -7997,11 +8104,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .responsive-filter-row
   svg {
@@ -8012,11 +8126,18 @@ body {
 /* Table, with the count and rows per page joined to its top */
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .table-wrap {
   order: 3;
@@ -8026,11 +8147,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .table-wrap
   :is(th, td) {
@@ -8042,11 +8170,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .table-wrap
   :is(th, td):first-child {
@@ -8055,11 +8190,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .table-wrap
   td {
@@ -8070,11 +8212,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .table-wrap
   td:first-child:not([colspan]) {
@@ -8083,11 +8232,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .table-wrap
   td
@@ -8097,11 +8253,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   > .table-wrap
   :is(th, td):nth-child(5) {
@@ -8110,53 +8273,93 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + * {
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  ) {
   display: contents !important;
 }
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   :is(:has(select), :has(.pagination-info)):has(button),
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   :has(select):has(.pagination-info) {
   display: contents !important;
 }
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   > *,
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   :has(button)
   > * {
   order: 4;
@@ -8164,30 +8367,54 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   > :has(button):not(:has(select)):not(:has(.pagination-info)),
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   .pagination-controls:not(:has(select)):not(:has(.pagination-info)),
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   :has(select):has(button)
   > :has(button) {
   grid-column: 1 / -1;
@@ -8197,21 +8424,37 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   .pagination-info,
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   :has(select):not(:has(button)):not(.pagination-info *) {
   display: flex;
   align-items: center;
@@ -8231,12 +8474,20 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   .pagination-info {
   grid-column: 1 / -1;
   order: 1;
@@ -8247,12 +8498,20 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   :has(select):not(:has(button)):not(.pagination-info):not(.pagination-info *) {
   grid-column: 1 / -1;
   order: 2;
@@ -8263,11 +8522,18 @@ body {
 /* when they are separate elements, they share one row */
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   ):has(.pagination-info):has(> :last-child select):not(
     :has(.pagination-info select)
   )
@@ -8279,11 +8545,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   ):has(.pagination-info):has(> :last-child select):not(
     :has(.pagination-info select)
   )
@@ -8296,12 +8569,20 @@ body {
 /* parts nested inside the bar need no bar of their own */
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   :has(select):not(:has(button)):not(:has(.pagination-info))
   :has(select) {
   display: inline-flex !important;
@@ -8315,12 +8596,20 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   select {
   width: auto;
   min-width: 74px;
@@ -8337,12 +8626,20 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section
-  > .deployment-detail-section-title
-  + div
-  + .responsive-filter-row
-  + .detail-table-wrap
-  + *
+  :is(
+    .deployment-detail-section
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
+      + *,
+    .modal-overlay .modal-body > .responsive-filter-row + .detail-table-wrap + *
+  )
   select:hover {
   border-color: var(--mark);
   background-color: #fff;
@@ -8351,14 +8648,21 @@ body {
 /* Action icons with tooltips */
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   td
-  .btn-icon[data-tip] {
+  .btn[data-tip] {
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -8375,14 +8679,21 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   td
-  .btn-icon[data-tip]:hover {
+  .btn[data-tip]:hover {
   border-color: var(--brand);
   background: var(--brand-light);
   color: var(--brand);
@@ -8391,11 +8702,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   td
   [data-tip]::after {
@@ -8419,11 +8737,18 @@ body {
 
 .portal-shell
   .deployment-details-page
-  > .deployment-detail-section:has(
-    > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+  :is(
+    .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap,
+      > .deployment-detail-section-title
+        + .responsive-filter-row
+        + .detail-table-wrap
+    ),
+    .modal-overlay
+      .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
   )
   td
   [data-tip]:is(:hover, :focus-visible)::after {
@@ -8434,10 +8759,15 @@ body {
 .portal-shell
   .deployment-details-page:has(
     > .deployment-detail-section
-      > .deployment-detail-section-title
-      + div
-      + .responsive-filter-row
-      + .detail-table-wrap
+      > :is(
+        .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      )
   )
   > .modal-overlay
   .table-wrap
@@ -8447,14 +8777,59 @@ body {
   font-size: 12.5px;
 }
 
+/* Package pop-up: same layout, with an outline because it sits on white */
+.portal-shell
+  .deployment-details-page
+  > .modal-overlay
+  .modal-body:has(> .responsive-filter-row + .detail-table-wrap) {
+  align-content: start;
+  gap: 0 !important;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .modal-overlay
+  .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
+  > .responsive-filter-row {
+  padding: 0 0 14px !important;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .modal-overlay
+  .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
+  > .table-wrap {
+  border: 1px solid var(--line);
+  border-top: 0;
+  box-shadow: none;
+}
+
+.portal-shell
+  .deployment-details-page
+  > .modal-overlay
+  .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
+  > .detail-table-wrap
+  + *
+  :is(.pagination-info, :has(select):not(:has(button))) {
+  border-top: 1px solid var(--line);
+  background: #f8fafd;
+}
+
 @media (max-width: 900px) {
   .portal-shell
     .deployment-details-page
-    > .deployment-detail-section:has(
-      > .deployment-detail-section-title
-        + div
-        + .responsive-filter-row
-        + .detail-table-wrap
+    :is(
+      .deployment-detail-section:has(
+        > .deployment-detail-section-title
+          + div
+          + .responsive-filter-row
+          + .detail-table-wrap,
+        > .deployment-detail-section-title
+          + .responsive-filter-row
+          + .detail-table-wrap
+      ),
+      .modal-overlay
+        .modal-body:has(> .responsive-filter-row + .detail-table-wrap)
     )
     > .responsive-filter-row
     > .responsive-search-block {
@@ -8467,14 +8842,19 @@ body {
   .portal-shell
     .deployment-details-page:has(
       > .deployment-detail-section
-        > .deployment-detail-section-title
-        + div
-        + .responsive-filter-row
-        + .detail-table-wrap
+        > :is(
+          .deployment-detail-section-title
+            + div
+            + .responsive-filter-row
+            + .detail-table-wrap,
+          .deployment-detail-section-title
+            + .responsive-filter-row
+            + .detail-table-wrap
+        )
     )
     > .deployment-detail-section
     > .deployment-detail-section-title
-    + div
+    + div:not(.responsive-filter-row)
     > div {
     padding: 10px 12px;
   }
@@ -8482,14 +8862,19 @@ body {
   .portal-shell
     .deployment-details-page:has(
       > .deployment-detail-section
-        > .deployment-detail-section-title
-        + div
-        + .responsive-filter-row
-        + .detail-table-wrap
+        > :is(
+          .deployment-detail-section-title
+            + div
+            + .responsive-filter-row
+            + .detail-table-wrap,
+          .deployment-detail-section-title
+            + .responsive-filter-row
+            + .detail-table-wrap
+        )
     )
     > .deployment-detail-section
     > .deployment-detail-section-title
-    + div
+    + div:not(.responsive-filter-row)
     > div
     > div {
     font-size: 15.5px;
@@ -8497,15 +8882,302 @@ body {
 
   .portal-shell
     .deployment-details-page
-    > .deployment-detail-section
-    > .deployment-detail-section-title
-    + div
-    + .responsive-filter-row
-    + .detail-table-wrap
-    + *
+    :is(
+      .deployment-detail-section
+        > :is(
+          .deployment-detail-section-title
+            + div
+            + .responsive-filter-row
+            + .detail-table-wrap,
+          .deployment-detail-section-title
+            + .responsive-filter-row
+            + .detail-table-wrap
+        )
+        + *,
+      .modal-overlay
+        .modal-body
+        > .responsive-filter-row
+        + .detail-table-wrap
+        + *
+    )
     :is(.pagination-info, :has(select)) {
     padding-inline: 10px;
     font-size: 12.5px;
     white-space: normal;
+  }
+}
+
+/* ── Project Rules & Exceptions ──
+   The filters and table come from the license section above. These rules cover
+   what only this page has. */
+
+/* Project: a compact band with a normal-sized field, not the full page width */
+.portal-shell
+  .deployment-details-page
+  > .deployment-detail-section:has(> .project-insights-project-select) {
+  margin-top: 14px !important;
+  padding: 9px 18px !important;
+  background: rgba(255, 255, 255, 0.82);
+  border-color: #fff;
+}
+
+.portal-shell .deployment-details-page .project-insights-project-select {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: auto;
+  min-width: 0 !important;
+}
+
+.portal-shell
+  .deployment-details-page
+  .project-insights-project-select
+  > .form-label {
+  flex: none;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  font-stretch: 108%;
+}
+
+.portal-shell
+  .deployment-details-page
+  .project-insights-project-select
+  > .select {
+  flex: 0 1 360px;
+  width: 360px;
+  min-width: 0;
+  height: 40px;
+  padding-block: 0;
+  border-color: #aab8d3;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(61, 98, 176, 0.12);
+  font-weight: 600;
+}
+
+.portal-shell
+  .deployment-details-page
+  .project-insights-project-select
+  > .select:focus {
+  border-color: var(--mark);
+  box-shadow: 0 0 0 3px rgba(61, 98, 176, 0.18);
+}
+
+/* Origin is the same width as Action */
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section > .project-insights-project-select
+  )
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .responsive-filter-row
+  > div:nth-child(3):not(:last-child) {
+  flex: 0 0 190px !important;
+}
+
+/* Six columns here: the narrow one is Edit, not Action */
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section > .project-insights-project-select
+  )
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .table-wrap
+  tr:has(> :nth-child(6))
+  > :nth-child(5) {
+  width: auto;
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section > .project-insights-project-select
+  )
+  > .deployment-detail-section:has(
+    > .deployment-detail-section-title
+      + div
+      + .responsive-filter-row
+      + .detail-table-wrap
+  )
+  > .table-wrap
+  tr
+  > :nth-child(6) {
+  width: 110px;
+}
+
+/* Edit pop-up: details in a light box, action and date side by side */
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section > .project-insights-project-select
+  )
+  > .modal-overlay
+  .modal-body:has(> div > div > strong) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px !important;
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section > .project-insights-project-select
+  )
+  > .modal-overlay
+  .modal-body:has(> div > div > strong)
+  > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section > .project-insights-project-select
+  )
+  > .modal-overlay
+  .modal-body:has(> div > div > strong)
+  > div:is(:nth-child(2), :nth-child(3)) {
+  grid-column: auto;
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section > .project-insights-project-select
+  )
+  > .modal-overlay
+  .modal-body:has(> div > div > strong)
+  > div:not(:first-child) {
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section > .project-insights-project-select
+  )
+  > .modal-overlay
+  .modal-body:has(> div > div > strong)
+  > div:first-child {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px 16px !important;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f5f7fb;
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section > .project-insights-project-select
+  )
+  > .modal-overlay
+  .modal-body:has(> div > div > strong)
+  > div:first-child
+  strong {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section > .project-insights-project-select
+  )
+  > .modal-overlay
+  .modal-body:has(> div > div > strong)
+  > div:first-child
+  > div
+  > div {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.portal-shell
+  .deployment-details-page:has(
+    > .deployment-detail-section > .project-insights-project-select
+  )
+  > .modal-overlay
+  .modal-body:has(> div > div > strong)
+  :is(.select, input.input) {
+  height: 40px;
+  padding-block: 0;
+}
+
+@media (min-width: 901px) and (max-width: 1220px) {
+  .portal-shell
+    .deployment-details-page:has(
+      > .deployment-detail-section > .project-insights-project-select
+    )
+    > .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap
+    )
+    > .responsive-filter-row
+    > .responsive-search-block {
+    flex: 1 1 200px !important;
+    min-width: 0 !important;
+  }
+
+  .portal-shell
+    .deployment-details-page:has(
+      > .deployment-detail-section > .project-insights-project-select
+    )
+    > .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap
+    )
+    > .responsive-filter-row
+    > div:is(:nth-child(2), :nth-child(3)):not(:last-child) {
+    flex: 0 0 140px !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .portal-shell
+    .deployment-details-page:has(
+      > .deployment-detail-section > .project-insights-project-select
+    )
+    > .deployment-detail-section:has(
+      > .deployment-detail-section-title
+        + div
+        + .responsive-filter-row
+        + .detail-table-wrap
+    )
+    > .responsive-filter-row
+    > div:is(:nth-child(2), :nth-child(3)):not(:last-child) {
+    flex: 1 1 130px !important;
+  }
+
+  .portal-shell
+    .deployment-details-page:has(
+      > .deployment-detail-section > .project-insights-project-select
+    )
+    > .modal-overlay
+    .modal-body:has(> div > div > strong)
+    > div:first-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .portal-shell
+    .deployment-details-page:has(
+      > .deployment-detail-section > .project-insights-project-select
+    )
+    > .modal-overlay
+    .modal-body:has(> div > div > strong)
+    > div:is(:nth-child(2), :nth-child(3)) {
+    grid-column: 1 / -1;
   }
 }
